@@ -1,0 +1,446 @@
+{
+  "sections": [
+    {
+      "id": "s0",
+      "number": 0,
+      "title": "Sección 0",
+      "subtitle": "Identidad SER",
+      "color": "#1a3a6b",
+      "files": [
+        {
+          "id": "s0-f1",
+          "filename": "1. Credo de SER_2024.docx.pdf",
+          "title": "Credo de SER 2024",
+          "path": "files/Seccion0/1. Credo de SER_2024.docx.pdf",
+          "utility": "Ancla la identidad institucional de todo el equipo. Como líder, este documento es tu punto de partida para inspirar y alinear a los maestros con la misión de la escuela.",
+          "summary": "Define los principios y compromisos fundamentales que guían la cultura y conducta de la comunidad SER. Sirve como brújula ética y motivacional para líderes y docentes en su quehacer diario."
+        },
+        {
+          "id": "s0-f2",
+          "filename": "2. Misión, Visión y Valores SER.pdf",
+          "title": "Misión, Visión y Valores SER",
+          "path": "files/Seccion0/2. Misión, Visión y Valores SER.pdf",
+          "utility": "Esencial para alinear a tu equipo hacia un propósito común. Úsalo en reuniones de apertura de ciclo, inducciones de nuevos maestros o momentos de replanteo institucional.",
+          "summary": "Presenta la declaración de misión, visión y los valores que sostienen el proyecto educativo SER. Establece el 'por qué' y el 'hacia dónde' de la escuela, herramienta clave para la cultura organizacional."
+        },
+        {
+          "id": "s0-f3",
+          "filename": "4. Modelo de impacto académico_2024.jpeg",
+          "title": "Modelo de Impacto Académico 2024",
+          "path": "files/Seccion0/4. Modelo de impacto académico_2024.jpeg",
+          "utility": "Ofrece una visión panorámica de cómo las decisiones pedagógicas impactan los resultados. Ideal para compartir con docentes en sesiones de planeación y análisis de datos.",
+          "summary": "Diagrama visual que ilustra las palancas y variables que inciden en el rendimiento académico estudiantil dentro del modelo SER. Conecta acciones docentes con resultados de aprendizaje."
+        },
+        {
+          "id": "s0-f4",
+          "filename": "5. Modelo de competencias, KIPP.pdf",
+          "title": "Modelo de Competencias KIPP",
+          "path": "files/Seccion0/5. Modelo de competencias, KIPP.pdf",
+          "utility": "Marco de referencia para evaluar y desarrollar competencias en docentes y estudiantes. Muy útil para diseñar rutas de mejora profesional personalizadas.",
+          "summary": "Adapta el modelo de competencias KIPP al contexto SER, describiendo las habilidades académicas, sociales y de carácter que busca desarrollar. Referente para definir indicadores de éxito."
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "number": 1,
+      "title": "Sección 1",
+      "subtitle": "Palancas de Liderazgo",
+      "color": "#c0392b",
+      "categories": [
+        {
+          "id": "s1-c1",
+          "title": "1. Las Siete Palancas",
+          "files": [
+            {
+              "id": "s1-c1-f1",
+              "filename": "1. Las siete palancas_.pdf",
+              "title": "Las Siete Palancas del Liderazgo",
+              "path": "files/Seccion1/Las siete palancas.pdf",
+              "utility": "Marco estratégico central para cualquier líder escolar. Define qué acciones tienen mayor impacto en la mejora de resultados. Úsalo para priorizar tu tiempo y energía como coach.",
+              "summary": "Describe las siete palancas de liderazgo que más influyen en la calidad educativa: desde la enseñanza basada en datos hasta la cultura escolar. Cada palanca representa un área de acción estratégica para el líder."
+            }
+          ]
+        },
+        {
+          "id": "s1-c2",
+          "title": "2. Enseñanza Basada en Datos",
+          "files": [
+            {
+              "id": "s1-c2-f1",
+              "filename": "2a. Síntesis_Reunión Semanal de Análisis de Datos.pdf",
+              "title": "Síntesis: Reunión Semanal de Análisis de Datos",
+              "path": "files/Seccion1/Ensenanza_Datos/2a. Síntesis_Reunión Semanal de Análisis de Datos.pdf",
+              "utility": "Guía práctica para facilitar reuniones de datos con docentes. Te permite estructurar conversaciones enfocadas en evidencia y acciones concretas de mejora.",
+              "summary": "Protocolo para conducir reuniones semanales donde se analizan los resultados de los estudiantes. Incluye pasos para identificar tendencias, definir metas y acordar próximos pasos pedagógicos."
+            },
+            {
+              "id": "s1-c2-f2",
+              "filename": "2b. Pauta de retroalimentación para RSD.pdf",
+              "title": "Pauta de Retroalimentación para RSD",
+              "path": "files/Seccion1/Ensenanza_Datos/2b. Pauta de retroalimentación para RSD.pdf",
+              "utility": "Herramienta de observación estructurada para evaluar cómo los docentes usan los datos en el aula. Facilita una retroalimentación precisa y orientada a la mejora.",
+              "summary": "Pauta específica para retroalimentar al docente durante o después de una Reunión Semanal de Datos (RSD). Organiza los criterios de observación en indicadores observables y concretos."
+            }
+          ]
+        },
+        {
+          "id": "s1-c3",
+          "title": "3. Planificación de la Enseñanza",
+          "files": [
+            {
+              "id": "s1-c3-f1",
+              "filename": "One Pager_Ciclo de enseñanza.pdf",
+              "title": "One Pager: Ciclo de Enseñanza",
+              "path": "files/Seccion1/Planificacion/One Pager_Ciclo de enseñanza.pdf",
+              "utility": "Resumen visual del ciclo de enseñanza efectiva. Perfecto para compartir con maestros antes de una sesión de planeación o como referencia rápida durante la retroalimentación.",
+              "summary": "Síntesis en una página del ciclo de enseñanza SER: planeación, ejecución, evaluación y ajuste. Conecta las fases del proceso didáctico con las expectativas del modelo."
+            },
+            {
+              "id": "s1-c3-f2",
+              "filename": "3b. SER_Yo Hago Efectivo (modelaje_2023).pdf",
+              "title": "Yo Hago Efectivo: Modelaje",
+              "path": "files/Seccion1/Planificacion/3b. SER_Yo Hago Efectivo.pdf",
+              "utility": "Guía para que el líder o el propio docente domine la técnica del modelaje explícito. Esencial cuando se observa que los maestros no están demostrando el pensamiento o proceso con claridad.",
+              "summary": "Explica cómo implementar el 'Yo Hago' dentro de la instrucción directa: cómo modelar el pensamiento experto de manera visible, articulada y comprensible para los estudiantes."
+            },
+            {
+              "id": "s1-c3-f3",
+              "filename": "3c. One pager_Discurso guiado.pdf",
+              "title": "One Pager: Discurso Guiado",
+              "path": "files/Seccion1/Planificacion/3c. One pager_Discurso guiado.pdf",
+              "utility": "Referencia práctica sobre cómo guiar el discurso académico en el aula. Útil para retroalimentar a maestros que aún dominan el tiempo de habla sin transferir protagonismo al estudiante.",
+              "summary": "Describe la técnica del discurso guiado: cómo el docente estructura preguntas y secuencias de lenguaje para llevar al estudiante a articular su propio pensamiento con rigor académico."
+            },
+            {
+              "id": "s1-c3-f4",
+              "filename": "3d. Síntesis_Reenseñanza.pdf",
+              "title": "Síntesis: Reenseñanza",
+              "path": "files/Seccion1/Planificacion/3d. Síntesis_Reenseñanza.pdf",
+              "utility": "Fundamental para trabajar con docentes que no saben qué hacer cuando los estudiantes no aprenden. Desarrolla la habilidad de diagnosticar y replantear la instrucción.",
+              "summary": "Protocolo para diseñar e implementar una reenseñanza efectiva: cómo identificar qué no aprendieron los estudiantes, qué causó el error y cómo abordar el contenido de manera diferente."
+            }
+          ]
+        },
+        {
+          "id": "s1-c4",
+          "title": "4. Observación y Retroalimentación",
+          "files": [
+            {
+              "id": "s1-c4-f1",
+              "filename": "Ciclo de retro.pdf",
+              "title": "Ciclo de Retroalimentación",
+              "path": "files/Seccion1/Observacion/Ciclo de retro.pdf",
+              "utility": "Mapa del proceso completo de observación y retroalimentación. Imprescindible para asegurar que las visitas al aula tengan impacto real y sostenido en la práctica docente.",
+              "summary": "Describe el ciclo completo de retroalimentación: preparación, observación, análisis y conversación con el docente. Enfatiza la conexión entre lo observado y la mejora concreta en el aula."
+            },
+            {
+              "id": "s1-c4-f2",
+              "filename": "4a. Síntesis_Dar retroalimentación Efectiva.pdf",
+              "title": "Síntesis: Dar Retroalimentación Efectiva",
+              "path": "files/Seccion1/Observacion/4a. Síntesis_Dar retroalimentación Efectiva.pdf",
+              "utility": "Manual esencial para cualquier líder coach. Desarrolla la habilidad más crítica del coaching educativo: dar retroalimentación que realmente cambia la práctica.",
+              "summary": "Principios y técnicas para dar retroalimentación que impacta: enfocada, específica, basada en evidencia y orientada a la acción. Incluye protocolos para conversaciones de mejora con docentes."
+            },
+            {
+              "id": "s1-c4-f3",
+              "filename": "4b. Síntesis_Retroalimentación en Tiempo Real.pdf",
+              "title": "Síntesis: Retroalimentación en Tiempo Real",
+              "path": "files/Seccion1/Observacion/4b. Síntesis_Retroalimentación en Tiempo Real.pdf",
+              "utility": "Técnica poderosa para acelerar el aprendizaje docente. Permite que el maestro reciba y aplique la retroalimentación en el momento, sin interrumpir el flujo de la clase.",
+              "summary": "Describe métodos para brindar retroalimentación inmediata mientras el docente está enseñando: señales discretas, susurros, notas rápidas. Maximiza el impacto de cada visita al aula."
+            },
+            {
+              "id": "s1-c4-f4",
+              "filename": "4c. Pauta de Retroalimentación_Observación y Retroalimentación.pdf",
+              "title": "Pauta de Retroalimentación: Observación",
+              "path": "files/Seccion1/Observacion/4c. Pauta de Retroalimentación.pdf",
+              "utility": "Instrumento de observación estructurado que alinea lo que el líder observa con los estándares de enseñanza del modelo SER. Hace la retroalimentación más objetiva y útil.",
+              "summary": "Formato de observación con indicadores claros para evaluar la práctica docente durante una visita al aula. Organiza la evidencia recogida en categorías pedagógicas específicas."
+            }
+          ]
+        },
+        {
+          "id": "s1-c5",
+          "title": "5. Desarrollo Profesional",
+          "files": [
+            {
+              "id": "s1-c5-f1",
+              "filename": "5a. Síntesis_Ciclo de Desarrollo Profesional.pdf",
+              "title": "Síntesis: Ciclo de Desarrollo Profesional",
+              "path": "files/Seccion1/Desarrollo_Profesional/5a. Síntesis_Ciclo de Desarrollo Profesional.pdf",
+              "utility": "Marco para diseñar un desarrollo profesional docente que realmente funcione. Conecta la formación con la práctica real del aula y las necesidades específicas del equipo.",
+              "summary": "Describe el ciclo de desarrollo profesional: desde el diagnóstico de necesidades hasta la práctica deliberada y la transferencia al aula. Enfatiza el aprendizaje activo y contextualizado."
+            },
+            {
+              "id": "s1-c5-f2",
+              "filename": "5b. Pauta de retroalimentación_Desarrollo profesional.pdf",
+              "title": "Pauta de Retroalimentación: Desarrollo Profesional",
+              "path": "files/Seccion1/Desarrollo_Profesional/5b. Pauta de retroalimentación.pdf",
+              "utility": "Instrumento para evaluar la calidad de las sesiones de desarrollo profesional que facilitas o que observas. Mejora la efectividad de la formación continua en tu escuela.",
+              "summary": "Pauta de observación para sesiones de desarrollo profesional. Evalúa criterios como claridad del objetivo, calidad de la práctica, participación docente y transferibilidad al aula."
+            }
+          ]
+        },
+        {
+          "id": "s1-c6",
+          "title": "6. Cultura Escolar",
+          "files": [
+            {
+              "id": "s1-c6-f1",
+              "filename": "6a. Síntesis_Liderar una Cultura de los Estudiantes Efectiva.pdf",
+              "title": "Síntesis: Liderar Cultura Estudiantil",
+              "path": "files/Seccion1/Cultura/6a. Síntesis_Liderar Cultura.pdf",
+              "utility": "Fundamento del liderazgo cultural en la escuela. Permite al líder diagnosticar el estado actual de la cultura y diseñar intervenciones estratégicas para mejorarla.",
+              "summary": "Explica cómo construir y sostener una cultura de los estudiantes efectiva: normas, rutinas, relaciones y sistemas de reconocimiento. Base para un ambiente de aprendizaje seguro y de alto rendimiento."
+            },
+            {
+              "id": "s1-c6-f2",
+              "filename": "6b. Pauta de retroalimentación_Cultura de los estudiantes.pdf",
+              "title": "Pauta: Cultura de los Estudiantes",
+              "path": "files/Seccion1/Cultura/6b. Pauta cultura estudiantes.pdf",
+              "utility": "Instrumento para observar y retroalimentar al docente sobre cómo gestiona la cultura en su aula. Hace visible lo que a veces se da por sentado en la dinámica del salón.",
+              "summary": "Pauta de observación centrada en indicadores de cultura estudiantil: comportamiento, uso del tiempo, normas de respeto y participación. Insumo clave para la retroalimentación cultural."
+            },
+            {
+              "id": "s1-c6-f3",
+              "filename": "6c. Desarrollar el Carácter del Equipo.pdf",
+              "title": "Desarrollar el Carácter del Equipo",
+              "path": "files/Seccion1/Cultura/6c. Carácter del Equipo.pdf",
+              "utility": "Guía para trabajar intencionalmente el carácter y los valores del equipo docente. Crucial para construir una cultura de adultos cohesionada y comprometida.",
+              "summary": "Presenta estrategias para que el líder desarrolle virtudes y fortalezas de carácter en su equipo: desde la perseverancia hasta la integridad. El equipo refleja la cultura que el líder modela."
+            },
+            {
+              "id": "s1-c6-f4",
+              "filename": "6d. Estados de Ser (2022).pdf",
+              "title": "Estados de Ser",
+              "path": "files/Seccion1/Cultura/6d. Estados de Ser.pdf",
+              "utility": "Herramienta de autoconocimiento y coaching profundo. Permite al líder identificar el estado emocional desde el que opera él y su equipo, y trabajar desde la conciencia.",
+              "summary": "Explora los diferentes 'estados de ser' desde los cuales los líderes y docentes actúan: reactivo vs. creativo, miedo vs. confianza. Promueve el liderazgo consciente y el bienestar del equipo."
+            },
+            {
+              "id": "s1-c6-f5",
+              "filename": "6e. Acciones Clave para Mejorar la Cultura de Adultos.pdf",
+              "title": "Acciones Clave: Cultura de Adultos",
+              "path": "files/Seccion1/Cultura/6e. Acciones Cultura Adultos.pdf",
+              "utility": "Lista de acciones concretas para elevar la cultura de adultos en la escuela. Ideal para cuando el líder identifica problemas de colaboración, compromiso o clima entre el personal.",
+              "summary": "Propone acciones específicas que el líder puede implementar para fortalecer la cultura entre los adultos de la escuela: desde reuniones de equipo hasta conversaciones individuales de desarrollo."
+            },
+            {
+              "id": "s1-c6-f6",
+              "filename": "6f. Preguntas para check-in con el personal.pdf",
+              "title": "Preguntas para Check-in con el Personal",
+              "path": "files/Seccion1/Cultura/6f. Preguntas check-in.pdf",
+              "utility": "Banco de preguntas para conversaciones de seguimiento con maestros. Mantiene el pulso del equipo y demuestra que el líder se interesa genuinamente por su bienestar.",
+              "summary": "Colección de preguntas abiertas para check-ins individuales con docentes. Exploran motivación, desafíos, necesidades de apoyo y estado emocional del equipo de manera estructurada."
+            },
+            {
+              "id": "s1-c6-f7",
+              "filename": "6g. Preguntas_Liderazgo en tiempos de crisis.pdf",
+              "title": "Liderazgo en Tiempos de Crisis",
+              "path": "files/Seccion1/Cultura/6g. Liderazgo en crisis.pdf",
+              "utility": "Recurso crítico para cuando la escuela atraviesa momentos difíciles. Ayuda al líder a mantener la dirección, calmar al equipo y tomar decisiones con claridad bajo presión.",
+              "summary": "Preguntas y reflexiones para liderar en contextos de incertidumbre o crisis. Orienta al líder sobre cómo comunicar, sostener la cultura y priorizar acciones cuando los recursos o la estabilidad son escasos."
+            },
+            {
+              "id": "s1-c6-f8",
+              "filename": "6h. Autoevaluación, Cultura de Adultos.pdf",
+              "title": "Autoevaluación: Cultura de Adultos",
+              "path": "files/Seccion1/Cultura/6h. Autoevaluación Cultura.pdf",
+              "utility": "Instrumento de autorreflexión para que el propio líder evalúe cómo está construyendo la cultura de su equipo. El punto de partida para el crecimiento personal como líder.",
+              "summary": "Rúbrica de autoevaluación del líder sobre aspectos clave de la cultura de adultos: modelaje de valores, gestión de conflictos, reconocimiento y desarrollo del equipo."
+            },
+            {
+              "id": "s1-c6-f9",
+              "filename": "6i. Conversaciones cruciales_Modelo de propósito compartido.pdf",
+              "title": "Conversaciones Cruciales: Propósito Compartido",
+              "path": "files/Seccion1/Cultura/6i. Conversaciones cruciales.pdf",
+              "utility": "Marco para tener conversaciones difíciles con docentes de manera efectiva y sin deteriorar la relación. Una de las habilidades más importantes y menos desarrolladas en líderes escolares.",
+              "summary": "Adapta el modelo de 'Conversaciones Cruciales' al contexto escolar: cómo hablar de desempeño, desacuerdos o comportamientos problemáticos partiendo de un propósito compartido y no del conflicto."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "number": 2,
+      "title": "Sección 2",
+      "subtitle": "Secuencias",
+      "color": "#e8a000",
+      "files": [
+        {
+          "id": "s2-f1",
+          "filename": "1. Mejorando Más Rápido_ Trayectoria de desarrollo profesional.pdf",
+          "title": "Mejorando Más Rápido: Trayectoria de Desarrollo",
+          "path": "files/Seccion2/1. Mejorando Más Rápido.pdf",
+          "utility": "El documento núcleo del framework de coaching SER. Define cómo se produce el cambio en el docente y qué papel juega el líder como coach en ese proceso.",
+          "summary": "Describe la trayectoria de desarrollo profesional del docente dentro del modelo 'Mejorando Más Rápido': desde la toma de conciencia hasta la práctica autónoma. Orienta el trabajo del coach educativo en cada etapa."
+        },
+        {
+          "id": "s2-f2",
+          "filename": "2. Guía para el coach_Camino a la excelencia.pdf",
+          "title": "Guía para el Coach: Camino a la Excelencia",
+          "path": "files/Seccion2/2. Guía para el coach.pdf",
+          "utility": "Manual operativo del coach educativo. Traduce la visión del modelo en acciones concretas que el líder puede tomar con cada docente según su nivel de desarrollo.",
+          "summary": "Guía práctica para el coach que acompaña a docentes en su camino hacia la excelencia. Define rutas de mejora, tipos de intervención y criterios de progreso según el nivel de cada maestro."
+        },
+        {
+          "id": "s2-f3",
+          "filename": "3. Secuencia_Pasos de acción Líder de Escuela.pdf",
+          "title": "Secuencia: Pasos de Acción del Líder",
+          "path": "files/Seccion2/3. Secuencia Pasos de acción.pdf",
+          "utility": "Hoja de ruta operativa para el líder escolar. Concreta qué hacer, en qué orden y con qué propósito a lo largo del ciclo escolar para impactar los resultados académicos.",
+          "summary": "Presenta una secuencia de pasos de acción que el líder de escuela debe seguir para implementar el modelo SER con fidelidad. Organiza las prioridades de liderazgo en un plan ejecutable."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "number": 3,
+      "title": "Sección 3",
+      "subtitle": "Herramientas del Modelo SER",
+      "color": "#1a3a6b",
+      "files": [
+        {
+          "id": "s3-f1",
+          "filename": "1. Visión de la Enseñanza y Aprendizaje SER (2025).pdf",
+          "title": "Visión de la Enseñanza y Aprendizaje SER 2025",
+          "path": "files/Seccion3/1. Visión E&A SER 2025.pdf",
+          "utility": "Define el norte pedagógico de la escuela. Úsalo como marco de referencia compartido al retroalimentar clases, diseñar desarrollo profesional o evaluar el currículo.",
+          "summary": "Documento actualizado que articula la visión de cómo debe verse la enseñanza y el aprendizaje en las aulas SER. Incluye principios pedagógicos, expectativas de los estudiantes y del docente."
+        },
+        {
+          "id": "s3-f2",
+          "filename": "2. Virtudes y Fortalezas del carácter.pdf",
+          "title": "Virtudes y Fortalezas del Carácter",
+          "path": "files/Seccion3/2. Virtudes y Fortalezas.pdf",
+          "utility": "Marco para el desarrollo integral del estudiante más allá de lo académico. Como líder, úsalo para diseñar experiencias de formación en carácter y para modelar estas virtudes con tu equipo.",
+          "summary": "Presenta las virtudes y fortalezas de carácter que el modelo SER busca cultivar en estudiantes y docentes. Fundamentado en psicología positiva y educación del carácter."
+        },
+        {
+          "id": "s3-f3",
+          "filename": "3. One-pager_Cómo crear una Dosificación.pdf",
+          "title": "One Pager: Cómo Crear una Dosificación",
+          "path": "files/Seccion3/3. One-pager Dosificación.pdf",
+          "utility": "Herramienta para acompañar al docente en la planeación curricular a largo plazo. Cuando el maestro no tiene claridad sobre el ritmo de enseñanza, este documento es el punto de partida.",
+          "summary": "Guía rápida para crear una dosificación curricular efectiva: cómo distribuir los contenidos en el tiempo, asegurar cobertura curricular y priorizar los objetivos de mayor impacto."
+        },
+        {
+          "id": "s3-f4",
+          "filename": "4. SECUENCIA DE INTERNALIZACIÓN EXÁMENES.pdf",
+          "title": "Secuencia de Internalización: Exámenes",
+          "path": "files/Seccion3/4. Secuencia Internalización Exámenes.pdf",
+          "utility": "Protocolo para preparar a los docentes en el análisis y uso de exámenes como herramienta pedagógica. Convierte los exámenes en catalizadores del aprendizaje, no solo en medidores.",
+          "summary": "Describe el proceso paso a paso para que el docente internalice un examen: analizar qué evalúa, anticipar errores comunes, ajustar la instrucción y usar los resultados para retroalimentar."
+        },
+        {
+          "id": "s3-f5",
+          "filename": "5. Nueva_Proceso para Internalizar una Planeación de Clase.docx (2).pdf",
+          "title": "Proceso para Internalizar una Planeación de Clase",
+          "path": "files/Seccion3/5. Internalizar Planeación.pdf",
+          "utility": "Proceso clave para que el docente domine su clase antes de impartirla. Reduce la improvisación y aumenta la claridad con la que el maestro lleva al estudiante a aprender.",
+          "summary": "Protocolo de internalización de planeación: cómo el docente estudia su propia clase, anticipa preguntas, domina los materiales y se prepara para ejecutar con precisión y confianza."
+        },
+        {
+          "id": "s3-f6",
+          "filename": "7. Marco del Sistema de Lectoescritura Balanceada.pdf",
+          "title": "Marco: Sistema de Lectoescritura Balanceada",
+          "path": "files/Seccion3/7. Lectoescritura Balanceada.pdf",
+          "utility": "Marco pedagógico fundamental para líderes de primaria y secundaria baja. Permite supervisar y mejorar la enseñanza de lectura y escritura con un enfoque integral.",
+          "summary": "Presenta el modelo de lectoescritura balanceada adoptado por SER: componentes como lectura en voz alta, lectura compartida, escritura guiada e independiente. Base para la supervisión de la enseñanza del lenguaje."
+        },
+        {
+          "id": "s3-f7",
+          "filename": "8. Lectura_Puntos de referencia_Ciclo 2022-23.docx.pdf",
+          "title": "Puntos de Referencia: Lectura 2022-23",
+          "path": "files/Seccion3/8. Puntos de Referencia Lectura.pdf",
+          "utility": "Estándares de desempeño en lectura por grado y ciclo. Esencial para que el líder y el docente tengan claridad sobre qué nivel de logro se espera en cada momento del año.",
+          "summary": "Define los puntos de referencia o benchmarks de lectura para cada grado durante el ciclo escolar 2022-23. Herramienta para medir el progreso lector y ajustar la instrucción."
+        },
+        {
+          "id": "s3-f8",
+          "filename": "9. One-Pager_Instrucción Guiada Cognitivamente (IGC).pdf",
+          "title": "One Pager: Instrucción Guiada Cognitivamente",
+          "path": "files/Seccion3/9. IGC.pdf",
+          "utility": "Síntesis de una de las estrategias pedagógicas más efectivas del modelo SER. Úsalo para introducir o reforzar la IGC con docentes que tienen dificultad para gestionar grupos pequeños.",
+          "summary": "Describe los principios y estructura de la Instrucción Guiada Cognitivamente (IGC): cómo organizar grupos pequeños, formular preguntas de alto orden y promover el razonamiento profundo."
+        },
+        {
+          "id": "s3-f9",
+          "filename": "10. Hábitos de discurso académico para la enseñanza secundaria.pdf",
+          "title": "Hábitos de Discurso Académico: Secundaria",
+          "path": "files/Seccion3/10. Hábitos Discurso Académico.pdf",
+          "utility": "Guía para que el docente de secundaria desarrolle el vocabulario y los patrones de habla académica en sus estudiantes. Impacta directamente en la comprensión profunda y la escritura.",
+          "summary": "Presenta los hábitos de discurso académico que los docentes de secundaria deben modelar y enseñar: cómo citar evidencia, matizar afirmaciones y construir argumentos con rigor lingüístico."
+        },
+        {
+          "id": "s3-f10",
+          "filename": "11. Libro de jugadas PRIMARIA_Primeros 30 días.pdf",
+          "title": "Libro de Jugadas Primaria: Primeros 30 Días",
+          "path": "files/Seccion3/11. Libro Jugadas Primaria.pdf",
+          "utility": "Manual de arranque de ciclo para docentes de primaria. Garantiza que los primeros 30 días establezcan rutinas, expectativas y cultura de aprendizaje desde el primer día.",
+          "summary": "Guía detallada con las 'jugadas' o estrategias que los maestros de primaria deben implementar en los primeros 30 días del ciclo: rutinas de aula, normas, relaciones y primeras evaluaciones."
+        },
+        {
+          "id": "s3-f11",
+          "filename": "12. Guia Primeros 30 Días_Secundaria y Preparatoria.pdf",
+          "title": "Guía Primeros 30 Días: Secundaria y Preparatoria",
+          "path": "files/Seccion3/12. Primeros 30 Días SecuPrepa.pdf",
+          "utility": "Equivalente al libro de jugadas de primaria pero adaptado para secundaria y preparatoria. Crítico para líderes que supervisan docentes de educación media.",
+          "summary": "Protocolo para los primeros 30 días en secundaria y prepa: establece expectativas académicas altas, construye relaciones y sienta las bases de una cultura de excelencia adaptada a adolescentes."
+        },
+        {
+          "id": "s3-f12",
+          "filename": "13. Secuencia para internalizar y enseñar DBQ .docx.pdf",
+          "title": "Secuencia: Internalizar y Enseñar DBQ",
+          "path": "files/Seccion3/13. DBQ.pdf",
+          "utility": "Protocolo para enseñar escritura argumentativa con fuentes documentales (DBQ). Útil para líderes que acompañan a docentes de ciencias sociales, historia o español en proyectos de escritura compleja.",
+          "summary": "Describe la secuencia de enseñanza para el DBQ (Document-Based Question): cómo preparar al docente para guiar a los estudiantes en el análisis de fuentes y la construcción de argumentos escritos."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "number": 4,
+      "title": "Sección 4",
+      "subtitle": "Ciclo de Mejora de Resultados",
+      "color": "#c0392b",
+      "files": [
+        {
+          "id": "s4-f1",
+          "filename": "Ciclo de mejora de resultados 2.0 .pdf",
+          "title": "Ciclo de Mejora de Resultados 2.0",
+          "path": "files/Seccion4/Ciclo de mejora 2.0.pdf",
+          "utility": "El documento central del CMR. Define el proceso completo para que el líder y el docente analicen datos, identifiquen causas raíz y diseñen planes de mejora efectivos.",
+          "summary": "Versión actualizada del Ciclo de Mejora de Resultados: un proceso estructurado de diagnóstico, planeación, ejecución y evaluación para mejorar el desempeño académico de los estudiantes de forma sistemática."
+        },
+        {
+          "id": "s4-f2",
+          "filename": "2. CMR_Guía_Plan de acción (docente y líder).pdf",
+          "title": "CMR: Guía del Plan de Acción",
+          "path": "files/Seccion4/2. CMR Plan de acción.pdf",
+          "utility": "Herramienta práctica para traducir el análisis de datos en un plan de acción concreto. El puente entre el diagnóstico y la intervención en el aula.",
+          "summary": "Guía para que docentes y líderes elaboren conjuntamente un plan de acción dentro del CMR: metas claras, estrategias específicas, indicadores de progreso y fechas de seguimiento."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "number": 5,
+      "title": "Sección 5",
+      "subtitle": "Formatos del Amigo Flexible",
+      "color": "#1a7a4a",
+      "files": [
+        {
+          "id": "s5-f1",
+          "filename": "1. Formatos Amigo Flexible 2.0.pdf",
+          "title": "Formatos Amigo Flexible 2.0",
+          "path": "files/Seccion5/1. Formatos Amigo Flexible 2.0.pdf",
+          "utility": "Colección de formatos listos para usar en el acompañamiento docente. Ahorran tiempo al líder y estandarizan la calidad de las herramientas de coaching en toda la escuela.",
+          "summary": "Compendio de formatos de apoyo para el trabajo del coach y el líder escolar: plantillas de retroalimentación, seguimiento de compromisos, planeación colaborativa y registro de observaciones."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía para Líderes SER</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa: #E8007D;
+  --rosa-dk: #B8005E;
+  --rosa-lt: #fce8f3;
+  --am: #F5A800;
+  --am-dk: #C07F00;
+  --am-lt: #fff8e6;
+  --az: #00A8E0;
+  --az-dk: #0080B0;
+  --az-lt: #e5f6fd;
+  --vd: #00B86B;
+  --vd-lt: #e6f9ef;
+  --gr-bg: #f4f5f8;
+  --gr-bd: #e2e6ec;
+  --gr-tx: #5a6270;
+  --neg: #1a1c22;
+  --bl: #ffffff;
+  --sb-w: 264px;
+  --hh: 62px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Nunito', sans-serif; background: var(--gr-bg); color: var(--neg); overflow: hidden; }
+
+/* ── HEADER ── */
+#hdr {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--hh);
+  background: var(--neg);
+  display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.4);
+}
+.h-logo { height: 34px; width: auto; flex-shrink: 0; }
+.h-logo-txt { font-size: 21px; font-weight: 900; flex-shrink: 0; }
+.h-sep { width: 1px; height: 24px; background: rgba(255,255,255,.15); flex-shrink: 0; }
+.h-tag { font-size: 11px; color: rgba(255,255,255,.5); font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
+.h-sp { flex: 1; }
+
+/* search */
+.sw { position: relative; }
+#si {
+  background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.18);
+  color: white; padding: 7px 13px 7px 32px; border-radius: 20px;
+  font-size: 13px; font-family: 'Nunito', sans-serif; width: 200px; outline: none;
+  transition: .2s ease;
+}
+#si::placeholder { color: rgba(255,255,255,.4); }
+#si:focus { background: rgba(255,255,255,.15); border-color: var(--am); width: 240px; }
+.si-ic { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,.4); font-size: 13px; pointer-events: none; }
+#sdrop {
+  display: none; position: absolute; top: calc(100% + 6px); right: 0;
+  width: 310px; background: white; border-radius: 10px;
+  box-shadow: 0 6px 28px rgba(0,0,0,.18); z-index: 300;
+  max-height: 360px; overflow-y: auto; border: 1px solid var(--gr-bd);
+}
+#sdrop.on { display: block; }
+.sri { display: flex; align-items: flex-start; gap: 9px; padding: 9px 13px; cursor: pointer; transition: .15s; border-bottom: 1px solid var(--gr-bd); }
+.sri:last-child { border-bottom: none; }
+.sri:hover { background: var(--az-lt); }
+.sri-t { font-size: 12.5px; font-weight: 700; color: var(--az-dk); }
+.sri-p { font-size: 10.5px; color: var(--gr-tx); margin-top: 1px; }
+
+#ab {
+  background: transparent; border: 1.5px solid rgba(255,255,255,.25);
+  color: rgba(255,255,255,.7); padding: 6px 13px; border-radius: 20px;
+  font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: .2s; white-space: nowrap;
+}
+#ab:hover { background: rgba(255,255,255,.12); color: white; }
+
+/* ── LAYOUT ── */
+#lay { display: flex; height: calc(100vh - var(--hh)); margin-top: var(--hh); overflow: hidden; }
+
+/* ── SIDEBAR ── */
+#sb {
+  width: var(--sb-w); min-width: var(--sb-w);
+  background: white; border-right: 1px solid var(--gr-bd);
+  overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column; height: 100%;
+}
+#sb::-webkit-scrollbar { width: 3px; }
+#sb::-webkit-scrollbar-thumb { background: var(--gr-bd); border-radius: 3px; }
+.sbh {
+  padding: 14px 14px 10px;
+  background: linear-gradient(135deg, var(--neg) 0%, #2d2f3a 100%);
+  color: white; flex-shrink: 0;
+}
+.sbh h2 { font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--am); margin-bottom: 2px; }
+.sbh p { font-size: 10.5px; color: rgba(255,255,255,.4); }
+
+/* section tab */
+.stb { display: flex; align-items: stretch; cursor: pointer; border-bottom: 1px solid var(--gr-bd); transition: .15s; flex-shrink: 0; }
+.stb-bar { width: 4px; flex-shrink: 0; }
+.stb-in { flex: 1; padding: 10px 10px 10px 9px; display: flex; align-items: center; gap: 9px; }
+.stb-num { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; color: white; }
+.stb-tx { flex: 1; min-width: 0; }
+.stb-ti { font-size: 12.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stb-su { font-size: 9.5px; color: var(--gr-tx); font-weight: 600; }
+.stb-ct { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 7px; background: var(--gr-bg); color: var(--gr-tx); flex-shrink: 0; }
+.stb-ar { font-size: 9px; color: var(--gr-tx); transition: transform .2s; }
+.stb:hover { background: var(--gr-bg); }
+.stb.act { background: var(--gr-bg); }
+.stb.act .stb-ar { transform: rotate(90deg); }
+.sch { display: none; background: var(--gr-bg); border-bottom: 1px solid var(--gr-bd); }
+.sch.on { display: block; }
+
+/* category */
+.cr { display: flex; align-items: center; gap: 7px; padding: 7px 10px 7px 28px; cursor: pointer; transition: .15s; border-bottom: 1px solid rgba(0,0,0,.04); position: relative; }
+.cr::before { content: ''; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--gr-bd); transition: .15s; }
+.cr:hover::before, .cr.act::before { background: var(--az); }
+.cr:hover, .cr.act { background: white; }
+.cr-lb { flex: 1; font-size: 11px; font-weight: 700; }
+.cr-ct { font-size: 9.5px; color: var(--gr-tx); font-weight: 600; }
+.cr-ar { font-size: 9px; color: var(--gr-tx); transition: transform .2s; }
+.cr.op .cr-ar { transform: rotate(90deg); }
+.subc { display: none; }
+.subc.on { display: block; }
+
+/* file item */
+.fi { display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 42px; cursor: pointer; transition: .15s; border-bottom: 1px solid rgba(0,0,0,.03); }
+.fi:hover { background: white; }
+.fi.sel { background: white; border-left: 3px solid var(--az); padding-left: 39px; }
+.fi-ic { font-size: 11px; flex-shrink: 0; }
+.fi-lb { font-size: 10.5px; font-weight: 600; line-height: 1.3; flex: 1; }
+.fi:hover .fi-lb, .fi.sel .fi-lb { color: var(--az-dk); }
+
+/* ── MAIN ── */
+#mn { flex: 1; overflow: hidden; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#mn::-webkit-scrollbar { width: 4px; }
+#mn::-webkit-scrollbar-thumb { background: var(--gr-bd); border-radius: 4px; }
+
+/* ── WELCOME ── */
+#wlc { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 44px 32px; text-align: center; }
+.wl { height: 70px; width: auto; margin-bottom: 20px; }
+#wlc h1 { font-size: 26px; font-weight: 900; margin-bottom: 8px;
+  background: linear-gradient(90deg, var(--rosa) 0%, var(--am) 50%, var(--az) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.wd { font-size: 13.5px; color: var(--gr-tx); max-width: 440px; line-height: 1.7; margin-bottom: 22px; }
+.ws { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+.wsc { background: white; border: 1.5px solid var(--gr-bd); border-radius: 10px; padding: 14px 20px; text-align: center; min-width: 100px; transition: .2s; }
+.wsc:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); transform: translateY(-2px); }
+.wsn { font-size: 30px; font-weight: 900; line-height: 1; margin-bottom: 3px; }
+.wsl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--gr-tx); font-weight: 700; }
+.wt { background: var(--am-lt); border: 1.5px solid var(--am); border-radius: 10px; padding: 13px 18px; font-size: 12.5px; color: #7a5000; max-width: 420px; line-height: 1.6; }
+.wt strong { font-weight: 800; }
+
+/* ── CONTENT PANEL ── */
+#cp { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
+#cp.on { display: flex; }
+
+.bbar { background: white; border-bottom: 1px solid var(--gr-bd); padding: 8px 18px; display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gr-tx); flex-shrink: 0; flex-wrap: wrap; }
+.bc { color: var(--gr-tx); cursor: pointer; font-weight: 600; }
+.bc:hover { color: var(--az-dk); }
+.bcs { color: var(--gr-bd); }
+.bcc { color: var(--neg); font-weight: 800; }
+
+/* section overview */
+#sov { display: none; padding: 18px; flex: 1; overflow-y: auto; }
+#sov.on { display: block; }
+#sov::-webkit-scrollbar { width: 4px; }
+#sov::-webkit-scrollbar-thumb { background: var(--gr-bd); border-radius: 4px; }
+.oh { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; background: white; border-radius: 12px; padding: 18px; box-shadow: 0 3px 14px rgba(0,0,0,.08); border: 1px solid var(--gr-bd); }
+.oi { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; color: white; }
+.ot h2 { font-size: 18px; font-weight: 900; margin-bottom: 3px; }
+.ot p { font-size: 12.5px; color: var(--gr-tx); line-height: 1.6; }
+.cst { font-size: 9.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 0 0 7px; margin-bottom: 10px; border-bottom: 2px solid var(--gr-bd); margin-top: 20px; }
+.fg { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; }
+
+/* file card */
+.fc { background: white; border: 1.5px solid var(--gr-bd); border-radius: 10px; padding: 14px; cursor: pointer; transition: .2s; display: flex; flex-direction: column; gap: 8px; }
+.fc:hover { box-shadow: 0 6px 24px rgba(0,0,0,.12); transform: translateY(-2px); border-color: var(--az); }
+.fch { display: flex; align-items: flex-start; gap: 9px; }
+.fci { width: 32px; height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.fct { font-size: 12.5px; font-weight: 800; line-height: 1.3; flex: 1; }
+.fcc { font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; letter-spacing: .5px; align-self: flex-start; }
+.fcd { font-size: 11px; color: var(--gr-tx); line-height: 1.6; }
+.fcb { margin-top: auto; padding: 6px 12px; border-radius: 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; border: none; font-family: 'Nunito', sans-serif; transition: .2s; align-self: flex-start; color: white; }
+
+/* ── DOC AREA ── */
+#da { display: none; flex: 1; flex-direction: column; overflow: hidden; min-height: 0; }
+#da.on { display: flex; }
+
+/* info strip */
+.is { background: white; border-bottom: 2px solid var(--gr-bd); padding: 14px 18px; display: flex; gap: 16px; align-items: flex-start; flex-shrink: 0; max-height: 46vh; overflow-y: auto; }
+.im { flex: 1; min-width: 0; }
+.im h2 { font-size: 16px; font-weight: 900; margin-bottom: 9px; line-height: 1.3; }
+.nr { display: flex; gap: 10px; flex-wrap: wrap; }
+.nb { flex: 1; min-width: 190px; border-radius: 8px; padding: 10px 12px; border: 1.5px solid; }
+.nl { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+.nt { font-size: 11.5px; line-height: 1.65; }
+.ub { background: var(--am-lt); border-color: var(--am); }
+.ub .nl { color: var(--am-dk); }
+.smb { background: var(--az-lt); border-color: var(--az); }
+.smb .nl { color: var(--az-dk); }
+.ia { display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
+.ia button { padding: 8px 14px; border-radius: 7px; font-size: 12px; font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer; transition: .2s; border: none; white-space: nowrap; display: block; width: 100%; }
+.bop { background: var(--rosa); color: white; }
+.bop:hover { background: var(--rosa-dk); }
+.bdl { background: var(--az-lt); color: var(--az-dk); border: 1.5px solid var(--az) !important; }
+.bdl:hover { background: var(--az); color: white; }
+
+/* ── VIEWER ── */
+#vw {
+  flex: 1; background: #3c3d40; overflow: hidden;
+  display: flex; flex-direction: column; min-height: 0; min-width: 0;
+}
+
+/* toolbar */
+#vtb {
+  background: #2a2b2e; padding: 7px 14px; display: flex; align-items: center;
+  gap: 8px; flex-shrink: 0; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+#vtb button {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  color: white; padding: 5px 12px; border-radius: 5px; cursor: pointer;
+  font-size: 12px; font-family: 'Nunito', sans-serif; font-weight: 700; transition: .15s;
+}
+#vtb button:hover { background: rgba(255,255,255,.2); }
+#vt-info { color: rgba(255,255,255,.55); font-size: 12px; font-family: 'Nunito', sans-serif; }
+
+/* iframe container */
+#iframe-wrap {
+  flex: 1; position: relative; overflow: hidden;
+  display: none; min-height: 0;
+}
+#iframe-wrap.on { display: flex; flex-direction: column; }
+#doc-iframe {
+  flex: 1; width: 100%; border: none; display: block;
+  background: white; min-height: 0;
+}
+
+/* image viewer */
+#img-vw {
+  display: none; flex: 1; align-items: center; justify-content: center;
+  padding: 16px; overflow: auto; background: #3c3d40; min-height: 0;
+}
+#img-vw.on { display: flex; }
+#img-vw img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 4px 20px rgba(0,0,0,.4); border-radius: 4px; }
+
+/* empty / error state */
+#vempty {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: rgba(255,255,255,.3); gap: 10px; min-height: 200px;
+}
+#vempty.hide { display: none; }
+#vempty .ve-ic { font-size: 44px; opacity: .3; }
+#vempty p { font-size: 13px; }
+
+/* ── ADMIN MODAL ── */
+#ao { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.6); backdrop-filter: blur(3px); align-items: center; justify-content: center; }
+#ao.on { display: flex; }
+#am { background: white; border-radius: 14px; padding: 28px; width: 380px; max-width: 95vw; box-shadow: 0 20px 70px rgba(0,0,0,.35); position: relative; }
+.mc { position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 18px; cursor: pointer; color: var(--gr-tx); }
+.mc:hover { color: var(--rosa); }
+#am h2 { font-size: 22px; font-weight: 900; margin-bottom: 3px; }
+#am .ms { font-size: 11.5px; color: var(--gr-tx); margin-bottom: 18px; }
+.fg2 { margin-bottom: 11px; }
+.fg2 label { display: block; font-size: 11.5px; font-weight: 800; margin-bottom: 4px; }
+.fg2 input { width: 100%; padding: 9px 11px; border: 1.5px solid var(--gr-bd); border-radius: 7px; font-size: 13px; font-family: 'Nunito', sans-serif; outline: none; transition: .2s; }
+.fg2 input:focus { border-color: var(--az); }
+.merr { color: var(--rosa); font-size: 11.5px; font-weight: 700; margin-bottom: 8px; display: none; }
+.merr.on { display: block; }
+.btnl { width: 100%; padding: 10px; background: var(--neg); color: white; border: none; border-radius: 7px; font-size: 14px; font-family: 'Nunito', sans-serif; font-weight: 900; cursor: pointer; }
+.btnl:hover { background: var(--az-dk); }
+
+/* ── ADMIN PANEL ── */
+#ap { display: none; position: fixed; inset: 0; z-index: 490; background: var(--gr-bg); flex-direction: column; }
+#ap.on { display: flex; }
+.aph { background: var(--neg); color: white; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.aph h2 { font-size: 17px; font-weight: 900; }
+.aphac { display: flex; gap: 8px; }
+#apb { flex: 1; overflow-y: auto; padding: 22px; }
+.apc { background: white; border-radius: 11px; padding: 18px; margin-bottom: 16px; box-shadow: 0 3px 14px rgba(0,0,0,.08); }
+.apc h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px solid var(--gr-bd); }
+.apn { background: var(--am-lt); border: 1.5px solid var(--am); border-radius: 7px; padding: 11px 14px; font-size: 11.5px; line-height: 1.7; color: #6b4400; }
+.apfl { list-style: none; }
+.apfl li { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--gr-bd); font-size: 11.5px; }
+.apfl li:last-child { border-bottom: none; }
+.apfn { flex: 1; }
+.apbt { padding: 3px 9px; border-radius: 5px; font-size: 10.5px; font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer; border: 1.5px solid transparent; transition: .15s; }
+.apbt-e { background: var(--az-lt); color: var(--az-dk); border-color: var(--az); }
+.apbt-e:hover { background: var(--az); color: white; }
+.apbt-d { background: var(--rosa-lt); color: var(--rosa-dk); border-color: var(--rosa); }
+.apbt-d:hover { background: var(--rosa); color: white; }
+.btn-bk { background: rgba(255,255,255,.1); color: white; border: 1.5px solid rgba(255,255,255,.25); padding: 5px 13px; border-radius: 18px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
+.btn-bk:hover { background: rgba(255,255,255,.2); }
+.btn-lo { background: var(--rosa); color: white; border: none; padding: 5px 13px; border-radius: 18px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
+.btn-lo:hover { background: var(--rosa-dk); }
+
+/* color helpers */
+.bg-az  { background: var(--az); }   .bg-rosa { background: var(--rosa); }
+.bg-am  { background: var(--am); }   .bg-vd   { background: var(--vd); }
+.lt-az   { background: var(--az-lt);   color: var(--az-dk); }
+.lt-rosa { background: var(--rosa-lt); color: var(--rosa-dk); }
+.lt-am   { background: var(--am-lt);   color: var(--am-dk); }
+.lt-vd   { background: var(--vd-lt);   color: #006b3e; }
+.t-az    { color: var(--az-dk); }
+.t-rosa  { color: var(--rosa-dk); }
+.t-am    { color: var(--am-dk); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <img src="logo-ser.png" class="h-logo" alt="SER"
+    onerror="this.style.display='none'; document.getElementById('hlt').style.display='block'">
+  <span id="hlt" style="display:none" class="h-logo-txt">
+    <span style="color:var(--rosa)">s</span><span style="color:var(--am)">e</span><span style="color:var(--az)">r</span>
+  </span>
+  <div class="h-sep"></div>
+  <span class="h-tag">Guía para Líderes</span>
+  <div class="h-sp"></div>
+  <div class="sw">
+    <span class="si-ic">🔍</span>
+    <input type="text" id="si" placeholder="Buscar documento…" autocomplete="off">
+    <div id="sdrop"></div>
+  </div>
+  <button id="ab" onclick="openLogin()">⚙ Admin</button>
+</header>
+
+<!-- LAYOUT -->
+<div id="lay">
+
+  <!-- SIDEBAR -->
+  <nav id="sb">
+    <div class="sbh">
+      <h2>Índice de Secciones</h2>
+      <p>Selecciona para explorar</p>
+    </div>
+    <div id="sbc"></div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="mn">
+
+    <!-- WELCOME -->
+    <div id="wlc">
+      <img src="logo-ser.png" class="wl" alt="SER" onerror="this.style.display='none'">
+      <h1>Guía para Líderes SER</h1>
+      <p class="wd">Explora los recursos pedagógicos organizados por sección, categoría y subcategoría. Cada documento incluye orientación desde la perspectiva del coaching educativo.</p>
+      <div class="ws" id="ws"></div>
+      <div class="wt"><strong>💡 ¿Cómo navegar?</strong> Elige una sección en el panel izquierdo. Al seleccionar un documento verás su utilidad como herramienta de coaching y un resumen del contenido.</div>
+    </div>
+
+    <!-- CONTENT PANEL -->
+    <div id="cp">
+      <div class="bbar" id="bb"></div>
+
+      <!-- Section / Category overview -->
+      <div id="sov"></div>
+
+      <!-- Document viewer -->
+      <div id="da">
+        <div class="is" id="is"></div>
+        <div id="vw">
+          <!-- toolbar (only for iframe mode) -->
+          <div id="vtb">
+            <span id="vt-info">Documento cargado</span>
+            <div style="flex:1"></div>
+            <button id="btn-np" onclick="openNewTab()">↗ Nueva pestaña</button>
+          </div>
+          <!-- iframe for PDFs -->
+          <div id="iframe-wrap">
+            <iframe id="doc-iframe" title="Documento"></iframe>
+          </div>
+          <!-- image viewer -->
+          <div id="img-vw">
+            <img id="img-el" src="" alt="">
+          </div>
+          <!-- empty state (shown by default) -->
+          <div id="vempty">
+            <div class="ve-ic">📄</div>
+            <p>Selecciona un documento para visualizarlo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="ao">
+  <div id="am">
+    <button class="mc" onclick="closeLogin()">✕</button>
+    <h2>Acceso Admin</h2>
+    <p class="ms">Ingresa tus credenciales para administrar el contenido.</p>
+    <div class="fg2"><label>Correo</label><input type="email" id="le" placeholder="correo@escuelaser.org"></div>
+    <div class="fg2"><label>Contraseña</label><input type="password" id="lp" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="merr" id="lerr">Credenciales incorrectas.</div>
+    <button class="btnl" onclick="doLogin()">Ingresar</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="ap">
+  <div class="aph">
+    <h2>⚙ Panel de Administración</h2>
+    <div class="aphac">
+      <button class="btn-bk" onclick="closeAP()">← Dashboard</button>
+      <button class="btn-lo" onclick="logout()">Salir</button>
+    </div>
+  </div>
+  <div id="apb"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+const DATA = { sections: [
+  { id:'s0', num:0, icon:'🎯', title:'Sección 0', sub:'Identidad SER',
+    bg:'bg-az', lt:'lt-az', tc:'t-az',
+    desc:'Fundamentos identitarios del proyecto SER: misión, visión, valores y modelos que guían a toda la comunidad educativa.',
+    files:[
+      { id:'s0f1', title:'Credo de SER 2024',
+        path:'files/Seccion0/1._Credo_de_SER_2024.docx.pdf', type:'pdf',
+        u:'Ancla la identidad institucional del equipo. Úsalo en ceremonias, inducciones y momentos de replanteo del propósito para inspirar y alinear a los maestros con la misión de la escuela.',
+        s:'Define los principios y compromisos fundamentales que guían la cultura y conducta de la comunidad SER. Sirve como brújula ética y motivacional para líderes y docentes.' },
+      { id:'s0f2', title:'Misión, Visión y Valores SER',
+        path:'files/Seccion0/2._Mision_Vision_y_Valores_SER.pdf', type:'pdf',
+        u:'Esencial para alinear al equipo hacia un propósito común. Úsalo en reuniones de apertura de ciclo, inducciones o momentos de replanteo institucional.',
+        s:'Presenta la declaración de misión, visión y los valores que sostienen el proyecto educativo SER. Establece el "por qué" y el "hacia dónde" de la escuela.' },
+      { id:'s0f3', title:'Modelo de Impacto Académico 2024',
+        path:'files/Seccion0/4._Modelo_de_impacto_academico_2024.jpeg', type:'img',
+        u:'Ofrece una visión panorámica de cómo las decisiones pedagógicas impactan los resultados. Ideal para compartir con docentes en sesiones de planeación y análisis de datos.',
+        s:'Diagrama visual que ilustra las palancas y variables que inciden en el rendimiento académico estudiantil. Conecta acciones docentes con resultados de aprendizaje.' },
+      { id:'s0f4', title:'Modelo de Competencias KIPP',
+        path:'files/Seccion0/5._Modelo_de_competencias_KIPP.pdf', type:'pdf',
+        u:'Marco para evaluar y desarrollar competencias en docentes y estudiantes. Muy útil para diseñar rutas de mejora profesional personalizadas.',
+        s:'Adapta el modelo de competencias KIPP al contexto SER, describiendo las habilidades académicas, sociales y de carácter que busca desarrollar.' },
+    ]},
+  { id:'s1', num:1, icon:'🔑', title:'Sección 1', sub:'Palancas de Liderazgo',
+    bg:'bg-rosa', lt:'lt-rosa', tc:'t-rosa',
+    desc:'Las siete palancas estratégicas del liderazgo escolar efectivo: enseñanza basada en datos, planificación, observación, desarrollo profesional y cultura.',
+    cats:[
+      { id:'s1c0', title:'Las Siete Palancas', files:[
+        { id:'s1c0f1', title:'Las Siete Palancas del Liderazgo',
+          path:'files/Seccion1/1._Las_siete_palancas.pdf', type:'pdf',
+          u:'Marco estratégico central para cualquier líder escolar. Define qué acciones tienen mayor impacto en los resultados. Úsalo para priorizar tu tiempo y energía como coach.',
+          s:'Describe las siete palancas de liderazgo que más influyen en la calidad educativa. Cada palanca representa un área de acción estratégica para el líder.' },
+      ]},
+      { id:'s1c2', title:'Enseñanza Basada en Datos', files:[
+        { id:'s1c2f1', title:'Síntesis: Reunión Semanal de Análisis de Datos',
+          path:'files/Seccion1/Ensenanza_Datos/2a._Sintesis_Reunion_Semanal_de_Analisis_de_Datos.pdf', type:'pdf',
+          u:'Guía práctica para facilitar reuniones de datos con docentes. Permite estructurar conversaciones enfocadas en evidencia y acciones concretas de mejora.',
+          s:'Protocolo para conducir reuniones semanales de análisis de resultados estudiantiles. Incluye pasos para identificar tendencias, definir metas y acordar próximos pasos pedagógicos.' },
+        { id:'s1c2f2', title:'Pauta de Retroalimentación para RSD',
+          path:'files/Seccion1/Ensenanza_Datos/2b._Pauta_de_retroalimentacion_para_RSD.pdf', type:'pdf',
+          u:'Herramienta de observación estructurada para evaluar cómo los docentes usan los datos en el aula. Facilita retroalimentación precisa y orientada a la mejora.',
+          s:'Pauta para retroalimentar al docente durante o después de una Reunión Semanal de Datos. Organiza los criterios de observación en indicadores concretos.' },
+      ]},
+      { id:'s1c3', title:'Planificación de la Enseñanza', files:[
+        { id:'s1c3f0', title:'One Pager: Ciclo de Enseñanza',
+          path:'files/Seccion1/Planificacion/One_Pager_Ciclo_de_ensenanza.pdf', type:'pdf',
+          u:'Resumen visual del ciclo de enseñanza efectiva. Perfecto para compartir antes de una sesión de planeación o como referencia rápida durante la retroalimentación.',
+          s:'Síntesis del ciclo de enseñanza SER: planeación, ejecución, evaluación y ajuste. Conecta las fases del proceso didáctico con las expectativas del modelo.' },
+        { id:'s1c3f2', title:'Yo Hago Efectivo: Modelaje',
+          path:'files/Seccion1/Planificacion/3b._SER_Yo_Hago_Efectivo.pdf', type:'pdf',
+          u:'Guía para dominar la técnica del modelaje explícito. Esencial cuando los maestros no demuestran el pensamiento o proceso con claridad ante los estudiantes.',
+          s:'Explica cómo implementar el "Yo Hago" dentro de la instrucción directa: modelar el pensamiento experto de manera visible y comprensible para los estudiantes.' },
+        { id:'s1c3f3', title:'One Pager: Discurso Guiado',
+          path:'files/Seccion1/Planificacion/3c._One_pager_Discurso_guiado.pdf', type:'pdf',
+          u:'Referencia práctica sobre cómo guiar el discurso académico. Útil para retroalimentar a maestros que dominan el tiempo de habla sin transferir protagonismo al estudiante.',
+          s:'Describe la técnica del discurso guiado: cómo el docente estructura preguntas para llevar al estudiante a articular su propio pensamiento con rigor académico.' },
+        { id:'s1c3f4', title:'Síntesis: Reenseñanza',
+          path:'files/Seccion1/Planificacion/3d._Sintesis_Reensenanza.pdf', type:'pdf',
+          u:'Fundamental para trabajar con docentes que no saben qué hacer cuando los estudiantes no aprenden. Desarrolla la habilidad de diagnosticar y replantear la instrucción.',
+          s:'Protocolo para diseñar una reenseñanza efectiva: identificar qué no aprendieron los estudiantes, qué causó el error y cómo abordar el contenido de manera diferente.' },
+      ]},
+      { id:'s1c4', title:'Observación y Retroalimentación', files:[
+        { id:'s1c4f0', title:'Ciclo de Retroalimentación',
+          path:'files/Seccion1/Observacion/Ciclo_de_retro.pdf', type:'pdf',
+          u:'Mapa del proceso completo de observación y retroalimentación. Imprescindible para que las visitas al aula tengan impacto real y sostenido en la práctica docente.',
+          s:'Describe el ciclo completo de retroalimentación: preparación, observación, análisis y conversación con el docente. Conecta lo observado con la mejora concreta.' },
+        { id:'s1c4f1', title:'Síntesis: Retroalimentación Efectiva',
+          path:'files/Seccion1/Observacion/4a._Sintesis_Dar_retroalimentacion_Efectiva.pdf', type:'pdf',
+          u:'Manual esencial para cualquier líder coach. Desarrolla la habilidad más crítica del coaching: dar retroalimentación que realmente cambia la práctica docente.',
+          s:'Principios y técnicas para una retroalimentación que impacta: enfocada, específica, basada en evidencia y orientada a la acción. Incluye protocolos para conversaciones de mejora.' },
+        { id:'s1c4f2', title:'Síntesis: Retroalimentación en Tiempo Real',
+          path:'files/Seccion1/Observacion/4b._Sintesis_Retroalimentacion_en_Tiempo_Real.pdf', type:'pdf',
+          u:'Técnica poderosa para acelerar el aprendizaje docente. Permite que el maestro reciba y aplique retroalimentación en el momento, sin interrumpir el flujo de la clase.',
+          s:'Describe métodos para brindar retroalimentación inmediata mientras el docente enseña: señales discretas, susurros, notas rápidas. Maximiza el impacto de cada visita.' },
+        { id:'s1c4f3', title:'Pauta de Retroalimentación: Observación',
+          path:'files/Seccion1/Observacion/4c._Pauta_de_Retroalimentacion_Observacion_y_Retroalimentacion.pdf', type:'pdf',
+          u:'Instrumento de observación alineado con los estándares SER. Hace la retroalimentación más objetiva y útil con indicadores pedagógicos claros.',
+          s:'Formato de observación con indicadores claros para evaluar la práctica docente durante una visita al aula. Organiza la evidencia en categorías pedagógicas específicas.' },
+      ]},
+      { id:'s1c5', title:'Desarrollo Profesional', files:[
+        { id:'s1c5f1', title:'Síntesis: Ciclo de Desarrollo Profesional',
+          path:'files/Seccion1/Desarrollo_Profesional/5a._Sintesis_Ciclo_de_Desarrollo_Profesional_vivir_el_aprendizaje.pdf', type:'pdf',
+          u:'Marco para diseñar un desarrollo profesional que realmente funcione. Conecta la formación con la práctica real del aula y las necesidades específicas del equipo.',
+          s:'Describe el ciclo de desarrollo profesional: desde el diagnóstico de necesidades hasta la práctica deliberada y la transferencia al aula. Enfatiza el aprendizaje activo.' },
+        { id:'s1c5f2', title:'Pauta de Retroalimentación: Desarrollo Profesional',
+          path:'files/Seccion1/Desarrollo_Profesional/5b._Pauta_de_retroalimentacion_Desarrollo_profesional.pdf', type:'pdf',
+          u:'Instrumento para evaluar la calidad de las sesiones de desarrollo profesional. Mejora la efectividad de la formación continua en la escuela.',
+          s:'Pauta de observación para sesiones de desarrollo profesional. Evalúa claridad del objetivo, calidad de la práctica, participación docente y transferibilidad al aula.' },
+      ]},
+      { id:'s1c6', title:'Cultura Escolar', files:[
+        { id:'s1c6f1', title:'Síntesis: Liderar Cultura Estudiantil',
+          path:'files/Seccion1/Cultura/6a._Sintesis_Liderar_una_Cultura_de_los_Estudiantes_Efectiva.pdf', type:'pdf',
+          u:'Fundamento del liderazgo cultural. Permite diagnosticar el estado actual de la cultura y diseñar intervenciones estratégicas para mejorarla.',
+          s:'Explica cómo construir y sostener una cultura de los estudiantes efectiva: normas, rutinas, relaciones y sistemas de reconocimiento.' },
+        { id:'s1c6f2', title:'Pauta: Cultura de los Estudiantes',
+          path:'files/Seccion1/Cultura/6b._Pauta_de_retroalimentacion_Cultura_de_los_estudiantes.pdf', type:'pdf',
+          u:'Instrumento para observar y retroalimentar al docente sobre cómo gestiona la cultura en su aula. Hace visible lo que a veces se da por sentado en la dinámica del salón.',
+          s:'Pauta centrada en indicadores de cultura estudiantil: comportamiento, uso del tiempo, normas de respeto y participación.' },
+        { id:'s1c6f3', title:'Desarrollar el Carácter del Equipo',
+          path:'files/Seccion1/Cultura/6c._Desarrollar_el_Caracter_del_Equipo.pdf', type:'pdf',
+          u:'Guía para trabajar intencionalmente el carácter del equipo docente. Crucial para construir una cultura de adultos cohesionada y comprometida.',
+          s:'Estrategias para que el líder desarrolle virtudes y fortalezas de carácter en su equipo. El equipo refleja la cultura que el líder modela.' },
+        { id:'s1c6f4', title:'Estados de Ser',
+          path:'files/Seccion1/Cultura/6d._Estados_de_Ser_2022.pdf', type:'pdf',
+          u:'Herramienta de autoconocimiento profundo. Permite identificar el estado emocional desde el que opera el líder y su equipo, y trabajar desde la conciencia.',
+          s:'Explora los "estados de ser" desde los cuales líderes y docentes actúan: reactivo vs. creativo, miedo vs. confianza. Promueve el liderazgo consciente.' },
+        { id:'s1c6f5', title:'Acciones Clave: Cultura de Adultos',
+          path:'files/Seccion1/Cultura/6e._Acciones_Clave_para_Mejorar_la_Cultura_de_Adultos.pdf', type:'pdf',
+          u:'Lista de acciones concretas para elevar la cultura de adultos. Ideal cuando el líder identifica problemas de colaboración, compromiso o clima entre el personal.',
+          s:'Acciones específicas para fortalecer la cultura entre los adultos de la escuela: reuniones de equipo, reconocimiento, conversaciones individuales de desarrollo.' },
+        { id:'s1c6f6', title:'Preguntas para Check-in con el Personal',
+          path:'files/Seccion1/Cultura/6f._Preguntas_para_check-in_con_el_personal.pdf', type:'pdf',
+          u:'Banco de preguntas para conversaciones de seguimiento con maestros. Mantiene el pulso del equipo y demuestra que el líder se interesa genuinamente por su bienestar.',
+          s:'Preguntas abiertas para check-ins individuales: motivación, desafíos, necesidades de apoyo y estado emocional del equipo.' },
+        { id:'s1c6f7', title:'Liderazgo en Tiempos de Crisis',
+          path:'files/Seccion1/Cultura/6g._Preguntas_Liderazgo_en_tiempos_de_crisis.pdf', type:'pdf',
+          u:'Recurso crítico para cuando la escuela atraviesa momentos difíciles. Ayuda a mantener la dirección, calmar al equipo y tomar decisiones con claridad bajo presión.',
+          s:'Preguntas y reflexiones para liderar en contextos de incertidumbre: cómo comunicar, sostener la cultura y priorizar acciones cuando la estabilidad es escasa.' },
+        { id:'s1c6f8', title:'Autoevaluación: Cultura de Adultos',
+          path:'files/Seccion1/Cultura/6h._Autoevaluacion_Cultura_de_Adultos.pdf', type:'pdf',
+          u:'Instrumento de autorreflexión para que el propio líder evalúe cómo está construyendo la cultura. El punto de partida para el crecimiento personal como líder.',
+          s:'Rúbrica de autoevaluación sobre aspectos clave de la cultura de adultos: modelaje de valores, gestión de conflictos, reconocimiento y desarrollo del equipo.' },
+        { id:'s1c6f9', title:'Conversaciones Cruciales: Propósito Compartido',
+          path:'files/Seccion1/Cultura/6i._Conversaciones_cruciales_Modelo_de_proposito_compartido.pdf', type:'pdf',
+          u:'Marco para tener conversaciones difíciles con docentes sin deteriorar la relación. Una de las habilidades más importantes y menos desarrolladas en líderes escolares.',
+          s:'Adapta el modelo de "Conversaciones Cruciales" al contexto escolar: hablar de desempeño o desacuerdos partiendo de un propósito compartido y no del conflicto.' },
+      ]},
+    ]},
+  { id:'s2', num:2, icon:'📋', title:'Sección 2', sub:'Secuencias',
+    bg:'bg-am', lt:'lt-am', tc:'t-am',
+    desc:'Trayectorias del modelo "Mejorando Más Rápido" y hoja de ruta operativa del coaching educativo SER.',
+    files:[
+      { id:'s2f1', title:'Mejorando Más Rápido: Trayectoria de Desarrollo',
+        path:'files/Seccion2/1._Mejorando_Mas_Rapido_Trayectoria_de_desarrollo_profesional.pdf', type:'pdf',
+        u:'El documento núcleo del framework de coaching SER. Define cómo se produce el cambio en el docente y qué papel juega el líder coach en ese proceso.',
+        s:'Describe la trayectoria de desarrollo profesional: desde la toma de conciencia hasta la práctica autónoma. Orienta el trabajo del coach educativo en cada etapa.' },
+      { id:'s2f2', title:'Guía para el Coach: Camino a la Excelencia',
+        path:'files/Seccion2/2._Guia_para_el_coach_Camino_a_la_excelencia.pdf', type:'pdf',
+        u:'Manual operativo del coach educativo. Traduce la visión del modelo en acciones concretas según el nivel de desarrollo de cada docente.',
+        s:'Guía práctica para el coach. Define rutas de mejora, tipos de intervención y criterios de progreso según el nivel de cada maestro.' },
+      { id:'s2f3', title:'Secuencia: Pasos de Acción del Líder de Escuela',
+        path:'files/Seccion2/3._Secuencia_Pasos_de_accion_Lider_de_Escuela.pdf', type:'pdf',
+        u:'Hoja de ruta operativa del líder escolar. Define qué hacer, en qué orden y con qué propósito a lo largo del ciclo para impactar los resultados académicos.',
+        s:'Secuencia de pasos de acción para implementar el modelo SER con fidelidad. Organiza las prioridades de liderazgo en un plan ejecutable.' },
+    ]},
+  { id:'s3', num:3, icon:'🛠', title:'Sección 3', sub:'Herramientas del Modelo SER',
+    bg:'bg-az', lt:'lt-az', tc:'t-az',
+    desc:'Herramientas pedagógicas del modelo SER: visión de enseñanza, estrategias didácticas y protocolos por nivel educativo.',
+    files:[
+      { id:'s3f1', title:'Visión de Enseñanza y Aprendizaje SER 2025',
+        path:'files/Seccion3/1._Vision_de_la_Ensenanza_y_Aprendizaje_SER_2025.pdf', type:'pdf',
+        u:'Define el norte pedagógico de la escuela. Úsalo como marco de referencia al retroalimentar clases, diseñar desarrollo profesional o evaluar el currículo.',
+        s:'Articula cómo debe verse la enseñanza y el aprendizaje en las aulas SER. Incluye principios pedagógicos y expectativas de estudiantes y docentes.' },
+      { id:'s3f2', title:'Virtudes y Fortalezas del Carácter',
+        path:'files/Seccion3/2._Virtudes_y_Fortalezas_del_caracter.pdf', type:'pdf',
+        u:'Marco para el desarrollo integral del estudiante. Úsalo para diseñar experiencias de formación en carácter y modelar virtudes con tu equipo.',
+        s:'Presenta las virtudes y fortalezas de carácter que el modelo SER cultiva. Fundamentado en psicología positiva y educación del carácter.' },
+      { id:'s3f3', title:'One Pager: Cómo Crear una Dosificación',
+        path:'files/Seccion3/3._One-pager_Como_crear_una_Dosificacion.pdf', type:'pdf',
+        u:'Herramienta para acompañar al docente en la planeación curricular a largo plazo. Punto de partida cuando el maestro no tiene claridad sobre el ritmo de enseñanza.',
+        s:'Guía rápida para crear una dosificación curricular: cómo distribuir contenidos en el tiempo, asegurar cobertura y priorizar los objetivos de mayor impacto.' },
+      { id:'s3f4', title:'Secuencia de Internalización: Exámenes',
+        path:'files/Seccion3/4._SECUENCIA_DE_INTERNALIZACION_EXAMENES.pdf', type:'pdf',
+        u:'Protocolo para preparar a los docentes en el análisis y uso de exámenes como herramienta pedagógica. Convierte los exámenes en catalizadores del aprendizaje.',
+        s:'Proceso para que el docente internalice un examen: analizar qué evalúa, anticipar errores comunes, ajustar la instrucción y usar resultados para retroalimentar.' },
+      { id:'s3f5', title:'Proceso para Internalizar una Planeación de Clase',
+        path:'files/Seccion3/5._Nueva_Proceso_para_Internalizar_una_Planeacion_de_Clase.docx_2.pdf', type:'pdf',
+        u:'Proceso clave para que el docente domine su clase antes de impartirla. Reduce la improvisación y aumenta la claridad con la que el maestro lleva al estudiante a aprender.',
+        s:'Protocolo de internalización: cómo el docente estudia su propia clase, anticipa preguntas, domina los materiales y se prepara para ejecutar con precisión y confianza.' },
+      { id:'s3f7', title:'Marco: Sistema de Lectoescritura Balanceada',
+        path:'files/Seccion3/7._Marco_del_Sistema_de_Lectoescritura_Balanceada.pdf', type:'pdf',
+        u:'Marco pedagógico fundamental para líderes de primaria y secundaria baja. Permite supervisar y mejorar la enseñanza de lectura y escritura con un enfoque integral.',
+        s:'Presenta el modelo de lectoescritura balanceada: lectura en voz alta, compartida, guiada e independiente, escritura guiada e independiente.' },
+      { id:'s3f8', title:'Puntos de Referencia: Lectura 2022-23',
+        path:'files/Seccion3/8._Lectura_Puntos_de_referencia_Ciclo_2022-23.docx.pdf', type:'pdf',
+        u:'Estándares de desempeño en lectura por grado. Esencial para que el líder y el docente tengan claridad sobre qué nivel de logro se espera en cada momento del año.',
+        s:'Define los benchmarks de lectura para cada grado durante el ciclo 2022-23. Herramienta para medir el progreso lector y ajustar la instrucción.' },
+      { id:'s3f9', title:'One Pager: Instrucción Guiada Cognitivamente (IGC)',
+        path:'files/Seccion3/9._One-Pager_Instruccion_Guiada_Cognitivamente_IGC.pdf', type:'pdf',
+        u:'Síntesis de una de las estrategias más efectivas del modelo SER. Úsalo con docentes que tienen dificultad para gestionar grupos pequeños de alta demanda cognitiva.',
+        s:'Describe la IGC: cómo organizar grupos pequeños, formular preguntas de alto orden y promover el razonamiento profundo en los estudiantes.' },
+      { id:'s3f10', title:'Hábitos de Discurso Académico: Secundaria',
+        path:'files/Seccion3/10._Habitos_de_discurso_academico_para_la_ensenanza_secundaria.pdf', type:'pdf',
+        u:'Guía para que el docente de secundaria desarrolle el vocabulario y los patrones de habla académica. Impacta directamente en la comprensión profunda y la escritura.',
+        s:'Presenta los hábitos de discurso académico que los docentes de secundaria deben modelar: citar evidencia, matizar afirmaciones y construir argumentos con rigor lingüístico.' },
+      { id:'s3f11', title:'Libro de Jugadas Primaria: Primeros 30 Días',
+        path:'files/Seccion3/11._Libro_de_jugadas_PRIMARIA_Primeros_30_dias.pdf', type:'pdf',
+        u:'Manual de arranque de ciclo para docentes de primaria. Garantiza que los primeros 30 días establezcan rutinas, expectativas y cultura de aprendizaje desde el primer día.',
+        s:'Las "jugadas" que los maestros de primaria deben implementar en los primeros 30 días: rutinas de aula, normas, relaciones y primeras evaluaciones.' },
+      { id:'s3f12', title:'Guía Primeros 30 Días: Secundaria y Preparatoria',
+        path:'files/Seccion3/12._Guia_Primeros_30_Dias_Secundaria_y_Preparatoria.pdf', type:'pdf',
+        u:'Equivalente al libro de jugadas de primaria, adaptado para secundaria y prepa. Crítico para líderes que supervisan docentes de educación media.',
+        s:'Protocolo para los primeros 30 días en secundaria y prepa: expectativas académicas altas, relaciones y cultura de excelencia adaptada a adolescentes.' },
+      { id:'s3f13', title:'Secuencia: Internalizar y Enseñar DBQ',
+        path:'files/Seccion3/13._Secuencia_para_internalizar_y_ensenar_DBQ_.docx.pdf', type:'pdf',
+        u:'Protocolo para enseñar escritura argumentativa con fuentes documentales. Útil para docentes de ciencias sociales, historia o español en proyectos de escritura compleja.',
+        s:'Secuencia para el DBQ: cómo preparar al docente para guiar a los estudiantes en el análisis de fuentes y la construcción de argumentos escritos con rigor.' },
+    ]},
+  { id:'s4', num:4, icon:'📈', title:'Sección 4', sub:'Ciclo de Mejora de Resultados',
+    bg:'bg-rosa', lt:'lt-rosa', tc:'t-rosa',
+    desc:'El CMR: proceso estructurado de diagnóstico, planeación, ejecución y evaluación para mejorar el desempeño académico de forma sistemática.',
+    files:[
+      { id:'s4f1', title:'Ciclo de Mejora de Resultados 2.0',
+        path:'files/Seccion4/Ciclo_de_mejora_de_resultados_2.0.pdf', type:'pdf',
+        u:'El documento central del CMR. Define el proceso completo para que el líder y el docente analicen datos, identifiquen causas raíz y diseñen planes de mejora efectivos.',
+        s:'Versión actualizada del CMR: diagnóstico, planeación, ejecución y evaluación sistemática para mejorar el desempeño académico de manera estructurada.' },
+      { id:'s4f2', title:'CMR: Guía del Plan de Acción',
+        path:'files/Seccion4/2._CMR_Guia_Plan_de_accion_docente_y_lider.pdf', type:'pdf',
+        u:'Herramienta práctica para traducir el análisis de datos en un plan de acción concreto. El puente entre el diagnóstico y la intervención en el aula.',
+        s:'Guía para elaborar un plan de acción dentro del CMR: metas claras, estrategias específicas, indicadores de progreso y fechas de seguimiento.' },
+    ]},
+  { id:'s5', num:5, icon:'📎', title:'Sección 5', sub:'Formatos del Amigo Flexible',
+    bg:'bg-vd', lt:'lt-vd', tc:null,
+    desc:'Formatos y plantillas para el trabajo cotidiano del coach y líder escolar, listos para usar en el acompañamiento docente.',
+    files:[
+      { id:'s5f1', title:'Formatos Amigo Flexible 2.0',
+        path:'files/Seccion5/1._Formatos_Amigo_Flexible_2.0.pdf', type:'pdf',
+        u:'Colección de formatos listos para usar en el acompañamiento docente. Ahorran tiempo al líder y estandarizan la calidad de las herramientas de coaching en toda la escuela.',
+        s:'Compendio de formatos de apoyo: plantillas de retroalimentación, seguimiento de compromisos, planeación colaborativa y registro de observaciones.' },
+    ]},
+]};
+
+// ═══════════════════════════
+// CURRENT FILE (for toolbar)
+// ═══════════════════════════
+let currentPath = '';
+
+function openNewTab() {
+  if (currentPath) window.open(currentPath, '_blank');
+}
+
+// ═══════════════════════════
+// VIEWER — simple iframe approach
+// ═══════════════════════════
+function showPDF(path) {
+  currentPath = path;
+  // Hide everything first
+  document.getElementById('vempty').classList.add('hide');
+  document.getElementById('img-vw').classList.remove('on');
+  document.getElementById('iframe-wrap').classList.remove('on');
+
+  // Show toolbar
+  document.getElementById('vtb').style.display = 'flex';
+  document.getElementById('vt-info').textContent = path.split('/').pop();
+
+  // Load iframe
+  const iw = document.getElementById('iframe-wrap');
+  const iframe = document.getElementById('doc-iframe');
+  // Use the path directly — works when served via GitHub Pages (same origin)
+  iframe.src = path;
+  iw.classList.add('on');
+}
+
+function showImage(path, title) {
+  currentPath = path;
+  document.getElementById('vempty').classList.add('hide');
+  document.getElementById('iframe-wrap').classList.remove('on');
+  document.getElementById('vtb').style.display = 'flex';
+  document.getElementById('vt-info').textContent = title;
+
+  const iv = document.getElementById('img-vw');
+  document.getElementById('img-el').src = path;
+  iv.classList.add('on');
+}
+
+function resetViewer() {
+  document.getElementById('vempty').classList.remove('hide');
+  document.getElementById('iframe-wrap').classList.remove('on');
+  document.getElementById('img-vw').classList.remove('on');
+  document.getElementById('vtb').style.display = 'none';
+  document.getElementById('doc-iframe').src = '';
+  currentPath = '';
+}
+
+// ═══════════════════════════
+// HELPERS
+// ═══════════════════════════
+function allF() {
+  const o = [];
+  DATA.sections.forEach(s => {
+    if (s.files) s.files.forEach(f => o.push({...f, sec:s, cat:null}));
+    if (s.cats)  s.cats.forEach(c => c.files.forEach(f => o.push({...f, sec:s, cat:c})));
+  });
+  return o;
+}
+function cntS(s) { let n=0; if(s.files)n+=s.files.length; if(s.cats)s.cats.forEach(c=>n+=c.files.length); return n; }
+function ico(t)  { return t==='img' ? '🖼' : '📄'; }
+function gS(id)  { return DATA.sections.find(s => s.id===id); }
+function gC(s,id){ return s.cats && s.cats.find(c => c.id===id); }
+
+// ═══════════════════════════
+// SIDEBAR BUILD
+// ═══════════════════════════
+function buildSB() {
+  const el = document.getElementById('sbc'); el.innerHTML = '';
+  DATA.sections.forEach(s => {
+    const n = cntS(s);
+    const t = document.createElement('div');
+    t.className = 'stb'; t.id = 'stb-' + s.id;
+    t.innerHTML = `
+      <div class="stb-bar ${s.bg}"></div>
+      <div class="stb-in">
+        <div class="stb-num ${s.bg}">${s.num}</div>
+        <div class="stb-tx">
+          <div class="stb-ti">${s.sub}</div>
+          <div class="stb-su">${s.title}</div>
+        </div>
+        <span class="stb-ct">${n}</span>
+        <span class="stb-ar">›</span>
+      </div>`;
+    t.addEventListener('click', () => togS(s));
+    el.appendChild(t);
+
+    const ch = document.createElement('div');
+    ch.className = 'sch'; ch.id = 'sch-' + s.id;
+    if (s.files) s.files.forEach(f => ch.appendChild(mkFI(f, s.id, null)));
+    if (s.cats) {
+      s.cats.forEach(c => {
+        const cr = document.createElement('div');
+        cr.className = 'cr'; cr.id = 'cr-' + c.id;
+        cr.innerHTML = `<span class="cr-lb">${c.title}</span><span class="cr-ct">${c.files.length}</span><span class="cr-ar">›</span>`;
+        const sub = document.createElement('div');
+        sub.className = 'subc'; sub.id = 'sub-' + c.id;
+        c.files.forEach(f => sub.appendChild(mkFI(f, s.id, c.id)));
+        cr.addEventListener('click', e => { e.stopPropagation(); togC(c, s); });
+        ch.appendChild(cr);
+        ch.appendChild(sub);
+      });
+    }
+    el.appendChild(ch);
+  });
+}
+
+function mkFI(f, sId, cId) {
+  const el = document.createElement('div');
+  el.className = 'fi'; el.id = 'fi-' + f.id;
+  el.innerHTML = `<span class="fi-ic">${ico(f.type)}</span><span class="fi-lb">${f.title}</span>`;
+  el.addEventListener('click', e => { e.stopPropagation(); selF(f, sId, cId); });
+  return el;
+}
+
+// ═══════════════════════════
+// STATE & NAVIGATION
+// ═══════════════════════════
+let ST = { sId:null, cId:null, fId:null, admin:false };
+
+function resetUI() {
+  document.querySelectorAll('.stb').forEach(t => t.classList.remove('act'));
+  document.querySelectorAll('.sch').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.cr').forEach(c => c.classList.remove('act','op'));
+  document.querySelectorAll('.subc').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.fi').forEach(f => f.classList.remove('sel'));
+}
+
+function togS(s) {
+  const was = ST.sId === s.id;
+  resetUI(); ST = { sId:null, cId:null, fId:null, admin:ST.admin };
+  if (was) { goH(); return; }
+  ST.sId = s.id;
+  document.getElementById('stb-' + s.id).classList.add('act');
+  document.getElementById('sch-' + s.id).classList.add('on');
+  showSO(s);
+}
+
+function togC(c, s) {
+  const el  = document.getElementById('cr-' + c.id);
+  const sub = document.getElementById('sub-' + c.id);
+  const was = el.classList.contains('op');
+  s.cats.forEach(x => {
+    document.getElementById('cr-' + x.id).classList.remove('act','op');
+    document.getElementById('sub-' + x.id).classList.remove('on');
+  });
+  document.querySelectorAll('.fi').forEach(f => f.classList.remove('sel'));
+  if (was) { ST.cId=null; ST.fId=null; showSO(s); return; }
+  ST.cId = c.id; ST.fId = null;
+  el.classList.add('act','op');
+  sub.classList.add('on');
+  showCO(c, s);
+}
+
+function selF(f, sId, cId) {
+  document.querySelectorAll('.fi').forEach(x => x.classList.remove('sel'));
+  document.getElementById('fi-' + f.id).classList.add('sel');
+  ST.fId = f.id;
+  const s = gS(sId), c = cId ? gC(s, cId) : null;
+  showDoc(f, s, c);
+}
+
+// ═══════════════════════════
+// VIEWS
+// ═══════════════════════════
+function showWlc() {
+  document.getElementById('wlc').style.display = 'flex';
+  document.getElementById('cp').classList.remove('on');
+  resetViewer();
+}
+function showCP() {
+  document.getElementById('wlc').style.display = 'none';
+  document.getElementById('cp').classList.add('on');
+}
+function showDA(on) {
+  document.getElementById('sov').classList.toggle('on', !on);
+  document.getElementById('da').classList.toggle('on', on);
+  if (!on) resetViewer();
+}
+
+function setBread(items) {
+  const b = document.getElementById('bb');
+  let h = `<span class="bc" onclick="goH()">🏠 Inicio</span>`;
+  items.forEach((it, i) => {
+    h += `<span class="bcs"> › </span>`;
+    if (i < items.length-1 && it.fn)
+      h += `<span class="bc" onclick="(${it.fn.toString()})()">${it.lbl}</span>`;
+    else
+      h += `<span class="bcc">${it.lbl}</span>`;
+  });
+  b.innerHTML = h;
+}
+
+function goH() {
+  resetUI(); ST = { sId:null, cId:null, fId:null, admin:ST.admin };
+  showWlc();
+}
+
+function showSO(s) {
+  showCP(); showDA(false);
+  setBread([{ lbl: s.title + ' — ' + s.sub }]);
+  const ov = document.getElementById('sov'); ov.innerHTML = '';
+
+  const hdr = document.createElement('div'); hdr.className = 'oh';
+  hdr.innerHTML = `<div class="oi ${s.bg}">${s.icon}</div>
+    <div class="ot"><h2>${s.title}: ${s.sub}</h2><p>${s.desc}</p></div>`;
+  ov.appendChild(hdr);
+
+  if (s.files) {
+    const g = document.createElement('div'); g.className = 'fg';
+    s.files.forEach(f => g.appendChild(mkCard(f, s, null)));
+    ov.appendChild(g);
+  }
+  if (s.cats) {
+    s.cats.forEach(c => {
+      const t = document.createElement('div');
+      t.className = 'cst' + (s.tc ? ' ' + s.tc : '');
+      t.textContent = c.title;
+      ov.appendChild(t);
+      const g = document.createElement('div'); g.className = 'fg';
+      c.files.forEach(f => g.appendChild(mkCard(f, s, c)));
+      ov.appendChild(g);
+    });
+  }
+}
+
+function showCO(c, s) {
+  showCP(); showDA(false);
+  setBread([{ lbl: s.title, fn: () => togS(s) }, { lbl: c.title }]);
+  const ov = document.getElementById('sov'); ov.innerHTML = '';
+
+  const hdr = document.createElement('div'); hdr.className = 'oh';
+  hdr.innerHTML = `<div class="oi ${s.bg}">📂</div>
+    <div class="ot"><h2>${c.title}</h2><p>${s.title} · ${c.files.length} documento${c.files.length!==1?'s':''}</p></div>`;
+  ov.appendChild(hdr);
+  const g = document.createElement('div'); g.className = 'fg';
+  c.files.forEach(f => g.appendChild(mkCard(f, s, c)));
+  ov.appendChild(g);
+}
+
+function mkCard(f, s, c) {
+  const d = document.createElement('div'); d.className = 'fc';
+  d.innerHTML = `
+    <div class="fch">
+      <div class="fci ${s.lt}">${ico(f.type)}</div>
+      <div class="fct">${f.title}</div>
+    </div>
+    ${c ? `<span class="fcc ${s.lt}">${c.title}</span>` : ''}
+    <div class="fcd">${f.u.substring(0, 100)}…</div>
+    <button class="fcb ${s.bg}">Ver documento →</button>`;
+  d.addEventListener('click', () => {
+    const el = document.getElementById('fi-' + f.id);
+    if (el) el.scrollIntoView({ block: 'nearest' });
+    selF(f, s.id, c ? c.id : null);
+  });
+  return d;
+}
+
+function showDoc(f, s, c) {
+  showCP(); showDA(true);
+  const bc = [{ lbl: s.title, fn: () => togS(s) }];
+  if (c) bc.push({ lbl: c.title, fn: () => togC(c, s) });
+  bc.push({ lbl: f.title });
+  setBread(bc);
+
+  // Info strip
+  document.getElementById('is').innerHTML = `
+    <div class="im">
+      <h2>${f.title}</h2>
+      <div class="nr">
+        <div class="nb ub">
+          <div class="nl">💡 Utilidad del documento</div>
+          <div class="nt">${f.u}</div>
+        </div>
+        <div class="nb smb">
+          <div class="nl">📝 Breve resumen</div>
+          <div class="nt">${f.s}</div>
+        </div>
+      </div>
+    </div>
+    <div class="ia">
+      <button class="bop" onclick="window.open('${f.path.replace(/'/g,"\\'")}','_blank')">🔗 Nueva pestaña</button>
+      <a href="${f.path}" download style="text-decoration:none">
+        <button class="bdl">⬇ Descargar</button>
+      </a>
+    </div>`;
+
+  // Load viewer
+  if (f.type === 'img') {
+    showImage(f.path, f.title);
+  } else {
+    showPDF(f.path);
+  }
+}
+
+// ═══════════════════════════
+// STATS
+// ═══════════════════════════
+function buildStats() {
+  const total = allF().length;
+  const cats  = DATA.sections.filter(s => s.cats).reduce((a,s) => a + s.cats.length, 0);
+  document.getElementById('ws').innerHTML = [
+    { n: DATA.sections.length, l: 'Secciones', c: 'var(--rosa)' },
+    { n: total,                l: 'Documentos', c: 'var(--az)' },
+    { n: cats,                 l: 'Categorías', c: 'var(--am-dk)' },
+  ].map(it => `<div class="wsc">
+    <div class="wsn" style="color:${it.c}">${it.n}</div>
+    <div class="wsl">${it.l}</div>
+  </div>`).join('');
+}
+
+// ═══════════════════════════
+// SEARCH
+// ═══════════════════════════
+const siEl = document.getElementById('si');
+const sdEl = document.getElementById('sdrop');
+
+siEl.addEventListener('input', () => {
+  const q = siEl.value.trim().toLowerCase();
+  if (!q) { sdEl.classList.remove('on'); return; }
+  const m = allF().filter(f =>
+    f.title.toLowerCase().includes(q) ||
+    (f.cat && f.cat.title.toLowerCase().includes(q)) ||
+    f.sec.sub.toLowerCase().includes(q)
+  ).slice(0, 8);
+  sdEl.innerHTML = m.length
+    ? m.map(f => `<div class="sri" onclick="pickS('${f.id}')">
+        <span style="font-size:14px;flex-shrink:0">${ico(f.type)}</span>
+        <div>
+          <div class="sri-t">${f.title}</div>
+          <div class="sri-p">${f.sec.title}${f.cat ? ' › ' + f.cat.title : ''}</div>
+        </div>
+      </div>`).join('')
+    : '<div style="padding:16px;text-align:center;color:var(--gr-tx);font-size:12px">Sin resultados</div>';
+  sdEl.classList.add('on');
+});
+document.addEventListener('click', e => { if (!e.target.closest('.sw')) sdEl.classList.remove('on'); });
+
+function pickS(fId) {
+  siEl.value = ''; sdEl.classList.remove('on');
+  const found = allF().find(f => f.id === fId);
+  if (!found) return;
+  const s = found.sec, c = found.cat;
+  resetUI();
+  ST.sId = s.id; if (c) ST.cId = c.id; ST.fId = fId;
+  document.getElementById('stb-' + s.id).classList.add('act');
+  document.getElementById('sch-' + s.id).classList.add('on');
+  if (c) {
+    document.getElementById('cr-' + c.id).classList.add('act','op');
+    document.getElementById('sub-' + c.id).classList.add('on');
+  }
+  const fiEl = document.getElementById('fi-' + fId);
+  if (fiEl) { fiEl.classList.add('sel'); setTimeout(() => fiEl.scrollIntoView({ block:'nearest' }), 50); }
+  showDoc(found, s, c);
+}
+
+// ═══════════════════════════
+// ADMIN
+// ═══════════════════════════
+const CR = { e: 'david.salgado@escuelaser.org', p: 'SER2024admin' };
+function openLogin()  { if (ST.admin) { openAP(); return; } document.getElementById('ao').classList.add('on'); }
+function closeLogin() { document.getElementById('ao').classList.remove('on'); }
+function doLogin() {
+  const e = document.getElementById('le').value.trim();
+  const p = document.getElementById('lp').value;
+  if (e === CR.e && p === CR.p) { ST.admin = true; closeLogin(); openAP(); }
+  else document.getElementById('lerr').classList.add('on');
+}
+function logout()    { ST.admin = false; document.getElementById('ap').classList.remove('on'); }
+function openAP()    { buildAP(); document.getElementById('ap').classList.add('on'); }
+function closeAP()   { document.getElementById('ap').classList.remove('on'); }
+
+function buildAP() {
+  const b = document.getElementById('apb');
+  let h = `<div class="apc"><h3>ℹ️ Información del administrador</h3>
+    <div class="apn">
+      <strong>Usuario:</strong> ${CR.e}<br><br>
+      <strong>Para actualizar documentos en GitHub Pages:</strong><br>
+      1. Reemplaza el archivo en <code>docs/files/SeccionN/</code> con el mismo nombre exacto.<br>
+      2. Para agregar un doc nuevo, súbelo y edita el objeto <code>DATA</code> en <code>docs/index.html</code>.<br>
+      3. Haz commit y push — GitHub Pages actualizará automáticamente.
+    </div>
+  </div>`;
+  DATA.sections.forEach(s => {
+    const all = [];
+    if (s.files) s.files.forEach(f => all.push({ f, c: null }));
+    if (s.cats) s.cats.forEach(c => c.files.forEach(f => all.push({ f, c })));
+    h += `<div class="apc">
+      <h3>${s.icon} ${s.title}: ${s.sub} <span style="font-size:11px;font-weight:400;color:var(--gr-tx)">(${all.length} docs)</span></h3>
+      <ul class="apfl">
+        ${all.map(({ f, c }) => `<li>
+          <span>${ico(f.type)}</span>
+          <span class="apfn">${f.title}${c ? ` <em style="color:var(--gr-tx);font-size:9.5px"> — ${c.title}</em>` : ''}</span>
+          <button class="apbt apbt-e" onclick="alert('Ruta: ${f.path}')">📝 Ruta</button>
+          <button class="apbt apbt-d" onclick="alert('Elimina el archivo del repo y quita la entrada del objeto DATA en index.html.')">🗑</button>
+        </li>`).join('')}
+      </ul>
+    </div>`;
+  });
+  b.innerHTML = h;
+}
+
+// ═══════════════════════════
+// INIT
+// ═══════════════════════════
+buildSB();
+buildStats();
+</script>
+</body>
+</html>
