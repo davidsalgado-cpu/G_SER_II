@@ -324,6 +324,7 @@ html, body { height: 100%; font-family: 'Nunito', sans-serif; background: var(--
     <input type="text" id="si" placeholder="Buscar documento…" autocomplete="off">
     <div id="sdrop"></div>
   </div>
+  <a href="tecnicas-lemov.html" style="background:var(--am);color:var(--neg);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0">📖 62 Técnicas</a>
   <button id="ab" onclick="openLogin()">⚙ Admin</button>
 </header>
 
@@ -1001,14 +1002,24 @@ function pickS(fId) {
 // ═══════════════════════════
 // ADMIN
 // ═══════════════════════════
-const CR = { e: 'david.salgado@escuelaser.org', p: 'SER2024admin' };
+// Credenciales con hash SHA-256 (nunca en texto plano)
+const CR = {
+  e: 'david.salgado@escuelaser.org',
+  h: '597e42ce9bf57c0ebb942f5cd18d6c64bb3ea7b9d05b70e5c9020d6b42c3ff7f'
+};
+async function hashStr(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
 function openLogin()  { if (ST.admin) { openAP(); return; } document.getElementById('ao').classList.add('on'); }
 function closeLogin() { document.getElementById('ao').classList.remove('on'); }
 function doLogin() {
   const e = document.getElementById('le').value.trim();
   const p = document.getElementById('lp').value;
-  if (e === CR.e && p === CR.p) { ST.admin = true; closeLogin(); openAP(); }
-  else document.getElementById('lerr').classList.add('on');
+  hashStr(p).then(h => {
+    if (e === CR.e && h === CR.h) { ST.admin = true; closeLogin(); openAP(); }
+    else document.getElementById('lerr').classList.add('on');
+  });
 }
 function logout()    { ST.admin = false; document.getElementById('ap').classList.remove('on'); }
 function openAP()    { buildAP(); document.getElementById('ap').classList.add('on'); }
@@ -1018,7 +1029,7 @@ function buildAP() {
   const b = document.getElementById('apb');
   let h = `<div class="apc"><h3>ℹ️ Información del administrador</h3>
     <div class="apn">
-      <strong>Usuario:</strong> ${CR.e}<br><br>
+      <strong>Usuario:</strong> david.salgado@escuelaser.org<br><br>
       <strong>Para actualizar documentos en GitHub Pages:</strong><br>
       1. Reemplaza el archivo en <code>docs/files/SeccionN/</code> con el mismo nombre exacto.<br>
       2. Para agregar un doc nuevo, súbelo y edita el objeto <code>DATA</code> en <code>docs/index.html</code>.<br>
