@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>62 Técnicas — Enseña como un Maestro 2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa: #E8007D; --rosa-lt: #fce8f3;
+  --am:   #F5A800; --am-lt:   #fff8e6; --am-dk: #C07F00;
+  --az:   #00A8E0; --az-lt:   #e5f6fd; --az-dk: #0080B0;
+  --vd:   #00B86B; --vd-lt:   #e6f9ef;
+  --mo:   #7B2FBE; --mo-lt:   #f2eafc;
+  --or:   #FF6B35; --or-lt:   #fff0eb;
+  --neg:  #1a1c22; --gr:      #5a6270;
+  --bg:   #f4f5f8; --bd:      #e2e6ec;
+  --bl:   #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--neg); min-height: 100vh; }
+
+/* ── HEADER ── */
+.page-header {
+  background: var(--neg);
+  padding: 28px 32px 24px;
+  color: white;
+}
+.ph-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.ph-title h1 {
+  font-size: 26px; font-weight: 900; line-height: 1.2; margin-bottom: 4px;
+  background: linear-gradient(90deg, var(--rosa) 0%, var(--am) 50%, var(--az) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.ph-title p { font-size: 13px; color: rgba(255,255,255,.5); font-weight: 400; }
+.ph-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.ph-stat {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px; padding: 10px 16px; text-align: center; min-width: 80px;
+}
+.ph-stat-n { font-size: 22px; font-weight: 900; line-height: 1; }
+.ph-stat-l { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,.5); font-weight: 700; margin-top: 2px; }
+
+/* ── CONTROLS ── */
+.controls {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.search-wrap { position: relative; }
+.search-wrap input {
+  background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+  color: white; padding: 8px 14px 8px 34px; border-radius: 20px;
+  font-family: 'Nunito', sans-serif; font-size: 13px; width: 220px; outline: none;
+  transition: .2s;
+}
+.search-wrap input::placeholder { color: rgba(255,255,255,.4); }
+.search-wrap input:focus { background: rgba(255,255,255,.15); border-color: var(--am); }
+.search-wrap .si { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 13px; color: rgba(255,255,255,.4); }
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  cursor: pointer; border: 1.5px solid rgba(255,255,255,.2);
+  background: transparent; color: rgba(255,255,255,.65);
+  font-family: 'Nunito', sans-serif; transition: .15s; white-space: nowrap;
+}
+.pill:hover { background: rgba(255,255,255,.1); color: white; }
+.pill.on { color: white; border-color: transparent; }
+.view-btns { margin-left: auto; display: flex; gap: 5px; }
+.vbtn {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.6); width: 32px; height: 32px; border-radius: 7px;
+  font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: .15s;
+}
+.vbtn.on, .vbtn:hover { background: rgba(255,255,255,.2); color: white; }
+
+/* ── MAIN ── */
+.main { padding: 24px 28px; }
+
+/* ── GRID VIEW ── */
+#grid-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card {
+  background: white; border: 1.5px solid var(--bd); border-radius: 12px;
+  padding: 16px; cursor: pointer; transition: .2s;
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.12); transform: translateY(-2px); }
+.card.selected { box-shadow: 0 0 0 2.5px var(--az); }
+.card-top { display: flex; align-items: flex-start; gap: 10px; }
+.card-num {
+  width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; color: white;
+}
+.card-title { font-size: 13.5px; font-weight: 800; line-height: 1.3; flex: 1; }
+.card-cat { font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: .5px; align-self: flex-start; }
+.card-desc { font-size: 11.5px; color: var(--gr); line-height: 1.65; font-weight: 400; }
+.card-tag { font-size: 10px; font-weight: 700; color: var(--gr); margin-top: auto; display: flex; align-items: center; gap: 5px; }
+
+/* ── LIST VIEW ── */
+#list-view { display: none; }
+.list-item {
+  background: white; border: 1.5px solid var(--bd); border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 8px; cursor: pointer; transition: .2s;
+  display: flex; align-items: center; gap: 14px;
+}
+.list-item:hover { box-shadow: 0 3px 12px rgba(0,0,0,.08); border-color: var(--az-dk); }
+.list-item.selected { border-color: var(--az); background: var(--az-lt); }
+.li-num { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex-shrink: 0; color: white; }
+.li-title { font-size: 13.5px; font-weight: 800; flex: 1; }
+.li-cat { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: .5px; flex-shrink: 0; }
+.li-desc { font-size: 12px; color: var(--gr); max-width: 500px; line-height: 1.5; }
+
+/* ── DETAIL PANEL ── */
+#detail-panel {
+  display: none; position: fixed; right: 0; top: 0; bottom: 0;
+  width: 380px; background: white; box-shadow: -4px 0 24px rgba(0,0,0,.15);
+  z-index: 100; flex-direction: column; overflow: hidden;
+}
+#detail-panel.on { display: flex; }
+.dp-header { padding: 20px; flex-shrink: 0; color: white; }
+.dp-num-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dp-num { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: white; flex-shrink: 0; }
+.dp-cat-badge { font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 7px; background: rgba(255,255,255,.2); text-transform: uppercase; letter-spacing: .5px; }
+.dp-close {
+  margin-left: auto; background: rgba(255,255,255,.15); border: none; color: white;
+  width: 30px; height: 30px; border-radius: 7px; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.dp-close:hover { background: rgba(255,255,255,.25); }
+.dp-title { font-size: 20px; font-weight: 900; line-height: 1.3; margin-bottom: 4px; }
+.dp-subtitle { font-size: 12px; opacity: .7; font-weight: 400; }
+.dp-body { flex: 1; overflow-y: auto; padding: 20px; }
+.dp-body::-webkit-scrollbar { width: 4px; }
+.dp-body::-webkit-scrollbar-thumb { background: var(--bd); border-radius: 4px; }
+.dp-section { margin-bottom: 18px; }
+.dp-section-title { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gr); margin-bottom: 7px; }
+.dp-section-body { font-size: 13px; line-height: 1.7; color: var(--neg); }
+.dp-box { border-radius: 9px; padding: 12px 14px; border: 1.5px solid; }
+.dp-steps { list-style: none; }
+.dp-steps li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; font-size: 12.5px; line-height: 1.5; }
+.dp-steps li::before { content: attr(data-n); font-size: 10px; font-weight: 800; color: white; background: var(--az); min-width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.dp-related { display: flex; gap: 6px; flex-wrap: wrap; }
+.dp-rel-tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--bd); cursor: pointer; transition: .15s; }
+.dp-rel-tag:hover { border-color: var(--az); color: var(--az-dk); }
+.dp-nav { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--bd); flex-shrink: 0; }
+.dp-nav button { flex: 1; padding: 9px; border-radius: 8px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; transition: .15s; border: 1.5px solid var(--bd); background: var(--bg); color: var(--neg); }
+.dp-nav button:hover { background: var(--az); color: white; border-color: var(--az); }
+
+/* ── NO RESULTS ── */
+.no-results { text-align: center; padding: 60px 20px; color: var(--gr); }
+.no-results .nr-ico { font-size: 40px; margin-bottom: 12px; }
+.no-results p { font-size: 14px; }
+
+/* ── CATEGORY colors ── */
+.cat-verificacion  { --cc: var(--az);  --cc-lt: var(--az-lt); }
+.cat-rendicion     { --cc: var(--rosa); --cc-lt: var(--rosa-lt); }
+.cat-expectativas  { --cc: var(--vd);  --cc-lt: var(--vd-lt); }
+.cat-planificacion { --cc: var(--mo);  --cc-lt: var(--mo-lt); }
+.cat-estructura    { --cc: var(--or);  --cc-lt: var(--or-lt); }
+.cat-ritmo         { --cc: var(--am);  --cc-lt: var(--am-lt); }
+.cat-participacion { --cc: #00B8A0; --cc-lt: #e6faf8; }
+.cat-escritura     { --cc: #6B7FD7; --cc-lt: #eef0fc; }
+.cat-debate        { --cc: #E06B3C; --cc-lt: #fdf0eb; }
+.cat-cultura       { --cc: #00A878; --cc-lt: #e6f9f3; }
+.cat-control       { --cc: #C0392B; --cc-lt: #fdecea; }
+.cat-disciplina    { --cc: #8E44AD; --cc-lt: #f5eefb; }
+.cat-registro      { --cc: #2E86C1; --cc-lt: #eaf4fc; }
+.cat-relacion      { --cc: #E8007D; --cc-lt: #fce8f3; }
+
+[class*="cat-"] .card::before { background: var(--cc); }
+[class*="cat-"] .card-num { background: var(--cc); }
+[class*="cat-"] .card-cat { background: var(--cc-lt); color: var(--cc); }
+[class*="cat-"] .li-num { background: var(--cc); }
+[class*="cat-"] .li-cat { background: var(--cc-lt); color: var(--cc); }
+[class*="cat-"] .dp-header { background: var(--cc); }
+[class*="cat-"] .dp-num { background: rgba(255,255,255,.25); }
+
+/* ── BOTÓN DESCARGA ── */
+.dp-download-btn {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; padding: 11px; border-radius: 9px;
+  background: var(--neg); color: white; border: none;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 800;
+  cursor: pointer; transition: .2s; margin-bottom: 16px;
+}
+.dp-download-btn:hover { background: #2d3142; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.pdf-related-full { display: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 700px) {
+  .page-header { padding: 16px 14px 14px; }
+  .ph-top { flex-direction: column; gap: 10px; margin-bottom: 12px; }
+  .ph-title h1 { font-size: 19px; }
+  .ph-title p { font-size: 11px; }
+  .ph-stats { gap: 7px; }
+  .ph-stat { padding: 7px 11px; min-width: 62px; }
+  .ph-stat-n { font-size: 17px; }
+  .controls { gap: 7px; }
+  .search-wrap { width: 100%; }
+  .search-wrap input { width: 100%; }
+  .filter-pills {
+    overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch; width: 100%;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .pill { font-size: 11px; padding: 5px 11px; flex-shrink: 0; }
+  .view-btns { margin-left: 0; align-self: flex-end; }
+  .main { padding: 12px 10px; }
+  #grid-view { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .card { padding: 11px; gap: 7px; }
+  .card-num { width: 26px; height: 26px; font-size: 10px; border-radius: 6px; }
+  .card-title { font-size: 11.5px; }
+  .card-cat { font-size: 8px; padding: 2px 6px; }
+  .card-desc { font-size: 10.5px; line-height: 1.55; }
+  .card-tag { font-size: 9.5px; }
+  /* panel fullscreen on mobile */
+  #detail-panel {
+    width: 100% !important;
+    left: 0; right: 0; top: 0; bottom: 0;
+    border-radius: 0;
+  }
+  .main { margin-right: 0 !important; }
+  .dp-title { font-size: 17px; }
+  .dp-body { padding: 14px; }
+  .list-item { flex-wrap: wrap; gap: 7px; }
+  .li-cat { display: none; }
+}
+@media (max-width: 400px) {
+  #grid-view { grid-template-columns: 1fr; }
+  .card-desc { display: none; }
+}
+
+/* ── PRINT / PDF ── */
+@media print {
+  body { background: white; margin: 0; }
+  .page-header, .main, .dp-nav, .dp-download-btn { display: none !important; }
+  #detail-panel {
+    position: static !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column;
+  }
+  .dp-close { display: none !important; }
+  .dp-header {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border-radius: 10px 10px 0 0;
+    padding: 20px;
+  }
+  .dp-body {
+    overflow: visible !important;
+    padding: 20px;
+  }
+  /* show full related section in print */
+  .pdf-related-full { display: block !important; }
+  .dp-related { display: none; }
+  /* colors */
+  .dp-steps li::before,
+  .dp-box {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page { margin: 1.8cm; size: A4; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="ph-top">
+    <div class="ph-title">
+      <h1>62 Técnicas de Enseñanza</h1>
+      <p>Enseña como un Maestro 2.0 — Doug Lemov · Dashboard interactivo</p>
+    </div>
+    <div class="ph-stats">
+      <div class="ph-stat"><div class="ph-stat-n" style="color:var(--am)">62</div><div class="ph-stat-l">Técnicas</div></div>
+      <div class="ph-stat"><div class="ph-stat-n" style="color:var(--az)">7</div><div class="ph-stat-l">Categorías</div></div>
+      <div class="ph-stat"><div class="ph-stat-n" style="color:var(--rosa)">∞</div><div class="ph-stat-l">Impacto</div></div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="si">🔍</span>
+      <input type="text" id="search" placeholder="Buscar técnica…" oninput="filterCards()">
+    </div>
+    <div class="filter-pills">
+      <button class="pill on" data-cat="all" onclick="filterCat(this)" style="background:rgba(255,255,255,.15);border-color:transparent">Todas</button>
+      <button class="pill" data-cat="verificacion" onclick="filterCat(this)">Verificación</button>
+      <button class="pill" data-cat="rendicion" onclick="filterCat(this)">Rendición</button>
+      <button class="pill" data-cat="expectativas" onclick="filterCat(this)">Expectativas</button>
+      <button class="pill" data-cat="planificacion" onclick="filterCat(this)">Planificación</button>
+      <button class="pill" data-cat="estructura" onclick="filterCat(this)">Estructura</button>
+      <button class="pill" data-cat="participacion" onclick="filterCat(this)">Participación</button>
+      <button class="pill" data-cat="cultura" onclick="filterCat(this)">Cultura</button>
+    </div>
+    <div class="view-btns">
+      <button class="vbtn on" id="vbtn-grid" onclick="setView('grid')" title="Cuadrícula">⊞</button>
+      <button class="vbtn" id="vbtn-list" onclick="setView('list')" title="Lista">≡</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div id="grid-view"></div>
+  <div id="list-view"></div>
+  <div class="no-results" id="no-results" style="display:none">
+    <div class="nr-ico">🔍</div>
+    <p>No se encontraron técnicas con ese criterio.</p>
+  </div>
+</div>
+
+<!-- DETAIL PANEL -->
+<div id="detail-panel">
+  <div class="dp-header" id="dp-header">
+    <div class="dp-num-row">
+      <div class="dp-num" id="dp-num"></div>
+      <div class="dp-cat-badge" id="dp-cat-badge"></div>
+      <button class="dp-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="dp-title" id="dp-title"></div>
+    <div class="dp-subtitle" id="dp-subtitle"></div>
+  </div>
+  <div class="dp-body" id="dp-body"></div>
+  <div class="dp-nav">
+    <button onclick="navPanel(-1)">◀ Anterior</button>
+    <button onclick="downloadPDF()" style="background:var(--neg);color:white;border-color:var(--neg)">⬇ Descargar PDF</button>
+    <button onclick="navPanel(1)">Siguiente ▶</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA — 62 técnicas extraídas del libro de Lemov
+// ═══════════════════════════════════════════════
+const CATS = {
+  verificacion:  { label: 'Verificación del aprendizaje', color: '#00A8E0' },
+  rendicion:     { label: 'Rendición de cuentas',          color: '#E8007D' },
+  expectativas:  { label: 'Altas expectativas',            color: '#00B86B' },
+  planificacion: { label: 'Planificación',                 color: '#7B2FBE' },
+  estructura:    { label: 'Estructura de la clase',        color: '#FF6B35' },
+  participacion: { label: 'Participación académica',       color: '#00B8A0' },
+  escritura:     { label: 'Escritura académica',           color: '#6B7FD7' },
+  debate:        { label: 'Debate y discusión',            color: '#E06B3C' },
+  cultura:       { label: 'Cultura del aula',              color: '#00A878' },
+  control:       { label: 'Control del aula',              color: '#C0392B' },
+  disciplina:    { label: 'Disciplina y consecuencias',    color: '#8E44AD' },
+  relacion:      { label: 'Relación docente-alumno',       color: '#E8007D' },
+};
+
+const TECNICAS = [
+  { n:1,  name:'Evitar preguntas retóricas',         cat:'verificacion',  desc:'Reemplace las preguntas retóricas por preguntas genuinas y respondibles. Cada pregunta debe tener un propósito pedagógico claro y exigir una respuesta real del alumno.', como:['Identifique sus preguntas retóricas habituales.','Reemplácelas por preguntas abiertas respondibles.','Espere una respuesta real antes de continuar.'], cuando:'Cuando nota que hace preguntas solo para mantener el flujo, sin esperar respuesta.' },
+  { n:2,  name:'Preguntas dirigidas',                cat:'verificacion',  desc:'Haga una serie de preguntas abiertas y luego seleccione quién responde. Separa la generación de respuestas de la selección del respondedor para mantener la participación de todos.', como:['Formule la pregunta al grupo completo.','Dé tiempo de espera (3-5 segundos).','Luego seleccione a un alumno específico.'], cuando:'Al hacer preguntas de comprensión que requieren reflexión previa.' },
+  { n:3,  name:'Estandarizar el formato',            cat:'verificacion',  desc:'Mejore las observaciones diseñando actividades donde todos los alumnos respondan en el mismo formato. Facilita la lectura rápida del aula y la comparación de respuestas.', como:['Defina un formato estándar de respuesta (pizarra, papel, digital).','Pida que todos respondan al mismo tiempo.','Revise rápidamente todos los formatos.'], cuando:'En evaluaciones formativas rápidas durante la clase.' },
+  { n:4,  name:'Monitorear, no mirar',               cat:'verificacion',  desc:'Observe a los alumnos en forma sistemática y con propósito. Circule con un plan: sepa qué busca antes de empezar a circular, no simplemente pasee por el aula.', como:['Defina qué errores o logros busca antes de circular.','Observe el trabajo de todos los alumnos, no solo los que levantan la mano.','Tome notas o datos durante la circulación.'], cuando:'Durante trabajo independiente o grupal.' },
+  { n:5,  name:'Muéstrenme',                         cat:'verificacion',  desc:'Cambie la dinámica del aula pidiendo a los alumnos que demuestren su comprensión físicamente, no solo verbalmente. Aumenta la accountability individual.', como:['Pida respuestas escritas en pizarras individuales.','Solicite gestos o señas para mostrar acuerdo/desacuerdo.','Use tarjetas de colores para respuestas múltiples.'], cuando:'Cuando necesita verificar la comprensión de toda la clase simultáneamente.' },
+  { n:6,  name:'Chequeo afirmativo',                 cat:'verificacion',  desc:'Incluya momentos específicos en su lección para verificar que los alumnos han comprendido antes de avanzar. No asuma comprensión; confírmela con evidencia.', como:['Planifique momentos de verificación antes de cada etapa nueva.','Use preguntas de control en puntos estratégicos.','Ajuste la instrucción según los resultados del chequeo.'], cuando:'Antes de pasar a un nuevo concepto o tarea.' },
+  { n:7,  name:'Planificar anticipando el error',    cat:'planificacion', desc:'Aumente la probabilidad de éxito anticipando los errores que cometerán los alumnos y planificando cómo responderá a ellos. El error es predecible y puede aprovecharse pedagógicamente.', como:['Analice la tarea desde la perspectiva del alumno.','Identifique los errores más probables.','Prepare respuestas y re-enseñanzas para cada error anticipado.'], cuando:'En la etapa de planificación de la lección.' },
+  { n:8,  name:'Cultura del error',                  cat:'cultura',       desc:'Cree un ambiente en el cual los alumnos no teman cometer errores. El error es parte natural del aprendizaje. Modelar cómo reaccionar al error es tan importante como el contenido.', como:['Normalice el error con frases como "el error nos enseña".','Celebre los intentos aunque sean incorrectos.','Modele cómo usted mismo enfrenta el error.'], cuando:'Desde el primer día de clases, de manera constante.' },
+  { n:9,  name:'Indagar en el error',                cat:'rendicion',     desc:'Indague en los errores, estúdielos de forma sistemática. Cuando un alumno comete un error, analícelo juntos para entender el razonamiento subyacente.', como:['Pregunte "¿cómo llegaste a esa respuesta?".','Identifique si es error conceptual, procedimental o de distracción.','Use el error como material de aprendizaje colectivo.'], cuando:'Al revisar respuestas incorrectas durante la clase.' },
+  { n:10, name:'Responsabilizarse y corregir',       cat:'rendicion',     desc:'Haga que los alumnos sean responsables de sus errores y los corrijan activamente. No es suficiente identificar el error; el alumno debe internalizarlo y corregirlo.', como:['Pida al alumno que repita la respuesta correcta en voz alta.','Haga que reescriba la respuesta correcta.','Verifique que comprendió la corrección.'], cuando:'Después de identificar y analizar cualquier error.' },
+  { n:11, name:'Sin salida',                         cat:'rendicion',     desc:'Transforme un "No sé" en una historia de éxito. Cuando un alumno dice no saber, en lugar de seguir adelante, ayúdelo a llegar a la respuesta correcta paso a paso.', como:['No acepte "No sé" como respuesta final.','Dé pistas, reformule la pregunta, simplifíquela.','Cuando llegue a la respuesta correcta, felicítelo.'], cuando:'Cuando un alumno dice no saber o da una respuesta incorrecta.' },
+  { n:12, name:'Lo correcto es lo correcto',         cat:'expectativas',  desc:'Al responder preguntas en clase, exija que la respuesta correcta sea realmente correcta, completa y precisa. No acepte aproximaciones como si fueran respuestas completas.', como:['Defina qué constituye una respuesta completa antes de preguntar.','Cuando la respuesta sea parcial, pida que la complete.','Use frases como "casi, ¿puedes agregar algo más?".'], cuando:'En todo momento, especialmente en preguntas de comprensión.' },
+  { n:13, name:'Extiéndelo',                         cat:'expectativas',  desc:'Premie las respuestas "correctas" con preguntas que llevan al alumno más lejos. Una respuesta correcta es el punto de partida, no el final del intercambio académico.', como:['Prepare preguntas de seguimiento para respuestas correctas.','Use: "¿Por qué?", "¿Puedes demostrarlo?", "¿Qué pasaría si…?".','Exija evidencia o justificación de las respuestas.'], cuando:'Siempre que un alumno dé una respuesta correcta.' },
+  { n:14, name:'El formato importa',                 cat:'expectativas',  desc:'Ayude a sus alumnos a practicar cómo expresarse correctamente. Las respuestas deben expresarse en oraciones completas y con el vocabulario académico apropiado.', como:['Modele el formato correcto de respuesta.','Pida reformular respuestas informales en lenguaje académico.','Corrija el formato gentilmente y celebre la mejora.'], cuando:'En intercambios orales y escritos del aula.' },
+  { n:15, name:'Sin disculparse',                    cat:'expectativas',  desc:'Incluya un contenido exigente sin disculparse por ello. Las altas expectativas se comunican también con la actitud del docente frente al rigor académico.', como:['Evite frases como "sé que esto es difícil" o "quizás aún no están listos".','Presente los desafíos con entusiasmo y confianza.','Comunique implícitamente: "yo sé que puedes lograrlo".'], cuando:'Al introducir contenido desafiante o nuevas exigencias.' },
+  { n:16, name:'Comenzar por el final',              cat:'planificacion', desc:'Avance desde la planificación de la lección partiendo de dónde quiere que estén sus alumnos al final. Defina primero el objetivo, luego diseñe cómo llegará a él.', como:['Defina el objetivo final de aprendizaje antes de planificar actividades.','Diseñe la evaluación antes de diseñar la instrucción.','Alinee cada actividad con el objetivo final.'], cuando:'En cada sesión de planificación de lecciones.' },
+  { n:17, name:'Objetivos efectivos',                cat:'planificacion', desc:'Use cuatro criterios al crear un objetivo de la lección: que sea verificable, que indique el comportamiento del alumno, que sea alcanzable en una clase y que sea parte de una secuencia.', como:['Escriba el objetivo comenzando con un verbo observable.','Verifique que sea evaluable al final de la clase.','Asegúrese de que sea parte de una progresión curricular.'], cuando:'En la etapa de planificación de cada lección.' },
+  { n:18, name:'Publíquelo',                         cat:'planificacion', desc:'Muestre el objetivo de la lección donde todos lo puedan ver durante toda la clase. La transparencia del objetivo orienta la atención y permite la autorregulación del aprendizaje.', como:['Escriba el objetivo en el pizarrón al inicio de cada clase.','Refiérase a él durante la lección.','Al final, revise si se logró el objetivo.'], cuando:'Al comienzo de cada lección, manteniéndolo visible todo el tiempo.' },
+  { n:19, name:'Doble planificación',                cat:'planificacion', desc:'A medida que planifique la lección, planifique también lo que harán los alumnos en cada momento. Dos columnas: qué hace el docente / qué hacen los alumnos.', como:['Use un formato de dos columnas para planificar.','Detalle la actividad del alumno en cada etapa.','Verifique que los alumnos estén activos la mayor parte del tiempo.'], cuando:'En cada sesión de planificación.' },
+  { n:20, name:'Hacer ahora',                        cat:'estructura',    desc:'Comience cada día con una breve actividad de trabajo independiente que los alumnos realizan en cuanto llegan al aula. Establece la rutina de trabajo desde el primer momento.', como:['Prepare la actividad antes de que lleguen los alumnos.','Que sea autónoma y breve (5-10 minutos).','Use el tiempo para tomar asistencia y preparar la lección.'], cuando:'Al inicio de cada clase, todos los días.' },
+  { n:21, name:'Nombrar los pasos',                  cat:'estructura',    desc:'Desglose tareas complejas en pasos numerados y nómbrelos. Reduce la carga cognitiva y facilita que los alumnos sigan el proceso de forma autónoma.', como:['Identifique los pasos de la tarea antes de enseñarla.','Dé un nombre memorable a cada paso.','Refiérase a los pasos por su nombre durante la práctica.'], cuando:'Al enseñar procedimientos o habilidades complejas.' },
+  { n:22, name:'Pizarra = Papel',                    cat:'estructura',    desc:'Demuestre a los alumnos cómo deberían tomar apuntes, modelando exactamente qué y cómo escribir en sus cuadernos cuando usted escribe en la pizarra.', como:['Use la pizarra para mostrar exactamente el formato de los apuntes.','Indique cuándo copiar y cuándo escuchar.','Revise periódicamente los cuadernos para verificar.'], cuando:'En lecciones expositivas con contenido que debe registrarse.' },
+  { n:23, name:'Orquestar la lectura',               cat:'estructura',    desc:'Pida a los alumnos que lean en voz alta en forma eficiente y efectiva. La lectura oral orquestada mejora la fluidez y la comprensión del texto.', como:['Seleccione previamente quién leerá qué fragmento.','Intervenga cuando haya errores que afecten la comprensión.','Combine lectura oral con preguntas de comprensión.'], cuando:'Al trabajar con textos académicos en clase.' },
+  { n:24, name:'Circular estratégicamente',          cat:'verificacion',  desc:'Muévase por la sala en forma sistemática y con un propósito definido. La circulación no es pasear; es recolectar datos sobre el aprendizaje.', como:['Defina qué observará antes de comenzar a circular.','Tenga un patrón de circulación que cubra a todos.','Tome notas o use un registro mental de lo observado.'], cuando:'Durante trabajo independiente, en pares o grupal.' },
+  { n:25, name:'Todos practican',                    cat:'participacion', desc:'Dado que acertar una o dos veces no garantiza el dominio, diseñe la práctica para que todos los alumnos practiquen la habilidad, no solo los que son llamados.', como:['Diseñe actividades donde todos practiquen simultáneamente.','Use ejercicios escritos antes de las preguntas orales.','Verifique que nadie quede sin practicar.'], cuando:'En etapas de práctica guiada e independiente.' },
+  { n:26, name:'Ticket de salida',                   cat:'verificacion',  desc:'Concluya cada clase con una evaluación breve que verifica si se logró el objetivo. Da información inmediata al docente y al alumno sobre el aprendizaje.', como:['Prepare una pregunta o problema corto relacionado con el objetivo.','Los alumnos responden individualmente al final de la clase.','Revise los tickets para planificar la siguiente clase.'], cuando:'En los últimos 5 minutos de cada clase.' },
+  { n:27, name:'Cambiar el ritmo',                   cat:'estructura',    desc:'Establezca un ritmo productivo en el aula variando el tipo y la velocidad de las actividades. El ritmo evita la fatiga cognitiva y mantiene el compromiso.', como:['Varíe el tipo de actividad cada 10-15 minutos.','Alterne momentos de alta energía con momentos de reflexión.','Use señales claras para los cambios de actividad.'], cuando:'A lo largo de toda la lección para mantener el engagement.' },
+  { n:28, name:'Transiciones claras',                cat:'estructura',    desc:'Asegúrese de que los cambios de actividad sean eficientes y ordenados. Las transiciones mal gestionadas consumen tiempo valioso de instrucción.', como:['Enseñe explícitamente los procedimientos de transición.','Cronometre las transiciones y busque reducirlas.','Use señales claras para indicar el inicio de cada transición.'], cuando:'En cada cambio de actividad o tarea durante la clase.' },
+  { n:29, name:'Todas las manos',                    cat:'participacion', desc:'Aproveche cuando los alumnos levantan la mano para maximizar la participación. No solo el primero que levanta la mano importa; todos tienen algo que aportar.', como:['Pida a varios alumnos que mantengan la mano levantada.','Llame a diferentes alumnos para la misma pregunta.','Celebre cuando varios alumnos tienen respuesta lista.'], cuando:'En preguntas de comprensión y discusión en clase.' },
+  { n:30, name:'Administrar el tiempo',              cat:'estructura',    desc:'Mida el tiempo de las actividades y compártalo con los alumnos. El tiempo visible crea sentido de urgencia productiva y organiza el trabajo.', como:['Use un temporizador visible para los alumnos.','Informe cuánto tiempo tienen para cada actividad.','Dé avisos cuando quede tiempo ("quedan 2 minutos").'], cuando:'En todas las actividades con un tiempo asignado.' },
+  { n:31, name:'Cada minuto cuenta',                 cat:'estructura',    desc:'Respete el tiempo de los alumnos comenzando y terminando puntualmente. Los primeros y últimos minutos de clase son los más valiosos.', como:['Comience la instrucción en los primeros 60 segundos.','Use los últimos minutos para consolidar, no para empacar.','Evite la pérdida de tiempo en transiciones innecesarias.'], cuando:'En cada clase, especialmente al inicio y al final.' },
+  { n:32, name:'Tiempo de espera',                   cat:'participacion', desc:'Dele a los alumnos tiempo para pensar antes de esperar una respuesta. El silencio productivo después de una pregunta mejora la calidad de las respuestas.', como:['Espere 3-5 segundos después de formular la pregunta.','Indique explícitamente "piensen antes de responder".','No llene el silencio inmediatamente.'], cuando:'Después de formular cualquier pregunta que requiera reflexión.' },
+  { n:33, name:'Preguntas sin aviso',                cat:'participacion', desc:'Haga preguntas a los alumnos sin avisar quién responderá. Mantiene la atención de todos porque cualquiera puede ser llamado en cualquier momento.', como:['Formule la pregunta antes de decir el nombre del alumno.','Llame a alumnos de forma impredecible.','Asegúrese de llamar a todos los alumnos con cierta frecuencia.'], cuando:'Durante las preguntas de comprensión y revisión.' },
+  { n:34, name:'Respuesta al unísono',               cat:'participacion', desc:'De vez en cuando pídales a los alumnos que respondan todos al mismo tiempo. Útil para practicar hechos, vocabulario y respuestas cortas que todos deben saber.', como:['Use una señal clara para indicar cuándo responder al unísono.','Pida respuestas cortas y precisas.','Escuche el coro para detectar errores comunes.'], cuando:'En práctica de hechos, vocabulario o respuestas de una sola palabra.' },
+  { n:35, name:'Desglosar',                          cat:'rendicion',     desc:'Cuando un alumno cometa un error, proporciónele indicios más simples para que pueda llegar a la respuesta correcta. Desglosa la pregunta en pasos más manejables.', como:['Simplifique la pregunta cuando el alumno no puede responder.','Dé pistas en forma de preguntas más pequeñas.','Vuelva a la pregunta original una vez que el alumno recuperó la confianza.'], cuando:'Cuando un alumno no puede responder una pregunta compleja.' },
+  { n:36, name:'Bola rápida',                        cat:'participacion', desc:'Realice una revisión oral rápida para crear energía y repasar hechos o conceptos básicos. Es una práctica de alta velocidad y bajo estrés.', como:['Prepare una secuencia de preguntas cortas y directas.','Mantenga el ritmo rápido, pasando de alumno en alumno.','Celebre la velocidad y la precisión.'], cuando:'Para repasar contenido previo o como calentamiento al inicio.' },
+  { n:37, name:'Todos escriben',                     cat:'escritura',     desc:'Prepare a los alumnos para participar en la discusión haciendo que todos escriban primero sus ideas. La escritura previa mejora la calidad de la participación oral.', como:['Pida que escriban por 2-3 minutos antes de discutir.','Indique que usarán lo escrito en la discusión.','Revise algunas respuestas durante la circulación.'], cuando:'Antes de cualquier discusión académica importante.' },
+  { n:38, name:'El arte de la oración',              cat:'escritura',     desc:'Pídales a los alumnos que sinteticen una idea compleja en una sola oración bien construida. Desarrolla la precisión del lenguaje académico y el pensamiento claro.', como:['Proporcione una oración inicial para completar.','Pida que reescriban ideas complejas en una oración.','Comparta y compare oraciones entre alumnos.'], cuando:'Después de aprender un concepto importante o leer un texto.' },
+  { n:39, name:'Mostrar sin aviso',                  cat:'escritura',     desc:'Cree un fuerte incentivo para que lo que el alumno escribe sea de calidad, ya que puede ser compartido con la clase en cualquier momento sin previo aviso.', como:['Anuncie que el trabajo puede compartirse en cualquier momento.','Elija trabajos que muestren diferentes niveles de calidad para analizar.','Haga del compartir algo positivo y de aprendizaje, no punitivo.'], cuando:'Durante actividades de escritura independiente.' },
+  { n:40, name:'Desarrollar resistencia',            cat:'escritura',     desc:'Aumente gradualmente el tiempo que los alumnos escriben de forma sostenida. La resistencia para escribir se construye sistemáticamente, como un músculo.', como:['Comience con períodos cortos de escritura (5 minutos).','Aumente gradualmente la duración semana a semana.','Establezca expectativas claras sobre el mínimo de producción.'], cuando:'En todas las actividades de escritura extendida.' },
+  { n:41, name:'Adelantar la escritura',             cat:'escritura',     desc:'Planifique la lección de manera que el momento de escritura se realice antes de la discusión. La escritura previa enriquece la participación oral posterior.', como:['Invierta el orden: primero escribir, luego discutir.','Use lo escrito como base para la discusión.','Pida que los alumnos citen lo que escribieron durante la discusión.'], cuando:'En lecciones con componente de discusión y análisis.' },
+  { n:42, name:'Hábitos de discusión',               cat:'debate',        desc:'Haga que sus discusiones sean más productivas estableciendo normas y hábitos específicos para el intercambio académico en el aula.', como:['Enseñe explícitamente los hábitos de una buena discusión.','Use frases modelo: "Estoy de acuerdo porque…", "Agrego que…".','Practique los hábitos de forma regular.'], cuando:'Al iniciar cualquier dinámica de discusión grupal.' },
+  { n:43, name:'Gira y discute',                     cat:'debate',        desc:'Aliente a los alumnos a formular mejor sus ideas discutiéndolas primero con un compañero. Reduce la ansiedad y mejora la calidad de la participación plenaria.', como:['Dé una pregunta clara y un tiempo definido (2-3 min).','Supervise las conversaciones circulando por el aula.','Luego abra al grupo y seleccione alumnos para compartir.'], cuando:'Antes de discusiones grupales o como pausa reflexiva.' },
+  { n:44, name:'Discusión en grupos',                cat:'debate',        desc:'Dele más autonomía y sentido de propósito a las discusiones organizando a los alumnos en grupos pequeños con roles y responsabilidades claras.', como:['Asigne roles (moderador, secretario, expositor).','Dé una pregunta o problema que requiera consenso.','Incluya un tiempo de reporte al grupo grande.'], cuando:'Para analizar problemas complejos que se benefician de múltiples perspectivas.' },
+  { n:45, name:'Umbral',                             cat:'cultura',       desc:'Reciba a los alumnos en la puerta, estableciendo así las expectativas desde el primer momento. El umbral es la transición entre el mundo exterior y el espacio de aprendizaje.', como:['Posiciónese en la puerta antes de que lleguen los alumnos.','Salude a cada alumno individualmente.','Corrija la conducta o el uniforme en la puerta, no en clase.'], cuando:'Al inicio de cada clase, todos los días.' },
+  { n:46, name:'Rutina de inicio',                   cat:'cultura',       desc:'Diseñe y establezca una rutina eficaz para el inicio de la clase que maximice el tiempo de aprendizaje desde el primer minuto.', como:['Diseñe una secuencia clara de actividades de inicio.','Practíquela hasta que sea automática.','Tenga siempre una actividad "Hacer ahora" lista.'], cuando:'Al inicio de cada clase.' },
+  { n:47, name:'SEPAS',                              cat:'cultura',       desc:'Enseñe a los alumnos comportamientos básicos clave para el aprendizaje: Sentarse correctamente, Escuchar, Preguntar y responder, Asentir y hacer señas, Seguir con la vista.', como:['Enseñe cada comportamiento explícitamente.','Practique cada uno hasta que sea automático.','Refiérase al acrónimo cuando necesite corregir.'], cuando:'Durante las primeras semanas del año y cuando sea necesario reforzar.' },
+  { n:48, name:'Trabajar con eficiencia',            cat:'cultura',       desc:'Enseñe a los alumnos el procedimiento eficiente para las tareas más comunes del aula: sacar materiales, pasar hojas, formar grupos, etc.', como:['Identifique las tareas rutinarias que consumen tiempo.','Diseñe el procedimiento más eficiente para cada una.','Practique y cronometre hasta alcanzar el tiempo meta.'], cuando:'Al inicio del año escolar y cuando aparezcan nuevas rutinas.' },
+  { n:49, name:'Inversión estratégica',              cat:'cultura',       desc:'Invierta tiempo al inicio del año en establecer rutinas y procedimientos que le ahorrarán tiempo durante el resto del año.', como:['Dedique las primeras semanas a enseñar rutinas, no solo contenido.','Practique cada rutina hasta que sea fluida.','Recuerde que el tiempo invertido ahora se multiplica el resto del año.'], cuando:'Durante las primeras 2-4 semanas del año escolar.' },
+  { n:50, name:'Hacerlo de nuevo',                   cat:'cultura',       desc:'Dele a los alumnos más práctica cuando la ejecución de una rutina o tarea no alcanza el estándar. Repetir con calidad es más efectivo que aceptar el mínimo.', como:['Detenga la actividad cuando la ejecución no es satisfactoria.','Explique qué necesita mejorar.','Practiquen de nuevo inmediatamente.'], cuando:'Cuando una rutina o procedimiento no se ejecuta con el estándar esperado.' },
+  { n:51, name:'Radar del profesor',                 cat:'control',       desc:'Mantenerse visible y transmitir a los alumnos que usted ve todo lo que ocurre en el aula, incluso cuando parece no estar mirando. Previene problemas antes de que ocurran.', como:['Desarrolle la conciencia periférica del aula.','Posiciónese para ver a todos los alumnos.','Intervenga con señales sutiles antes de que el problema escale.'], cuando:'En todo momento durante la clase.' },
+  { n:52, name:'Hacer visible el cumplimiento',      cat:'control',       desc:'Que todos vean que usted nota cuando los alumnos cumplen y no cumplen las expectativas. El cumplimiento visible refuerza las normas de forma positiva.', como:['Reconozca en voz alta cuando los alumnos cumplen las expectativas.','Use el lenguaje del cumplimiento: "Me gusta cómo…".','Haga notar sutilmente el no cumplimiento.'], cuando:'De forma constante durante toda la clase.' },
+  { n:53, name:'Intervenciones poco invasivas',      cat:'control',       desc:'Use intervenciones que corrijan la conducta con el mínimo de interrupción posible a la instrucción. Priorice señales sutiles sobre confrontaciones directas.', como:['Use el lenguaje corporal antes que verbal.','Circule cerca del alumno que no cumple.','Use señales previas acordadas con la clase.'], cuando:'Al notar conductas que necesitan corrección durante la instrucción.' },
+  { n:54, name:'Firme y sereno',                     cat:'control',       desc:'Tome medidas para mantener altas expectativas de conducta de una manera tranquila y sin confrontación. La firmeza y la serenidad son más efectivas que la intensidad emocional.', como:['Baje el tono de voz en lugar de alzarlo.','Use lenguaje neutro y descriptivo, no emotivo.','Haga la corrección y continúe inmediatamente con la instrucción.'], cuando:'Al responder a cualquier conducta que no cumpla las expectativas.' },
+  { n:55, name:'El arte de las consecuencias',       cat:'disciplina',    desc:'Asegúrese de que las consecuencias sean predecibles, consistentes y proporcionales. Las consecuencias efectivas enseñan, no solo castigan.', como:['Defina las consecuencias claramente con anticipación.','Aplíquelas de forma consistente cada vez.','Desvincule la consecuencia de su estado emocional.'], cuando:'Al establecer el sistema de manejo de conducta del aula.' },
+  { n:56, name:'Voz fuerte',                         cat:'disciplina',    desc:'Reafirme su autoridad a través de hábitos verbales específicos: economía de palabras, tono pausado, sin superposición y sin distracción.', como:['Use pocas palabras con impacto.','Espere silencio antes de hablar.','No compita con el ruido; espere atención.'], cuando:'En momentos que requieren autoridad y atención total.' },
+  { n:57, name:'Qué hacer',                          cat:'disciplina',    desc:'Use instrucciones específicas, concretas, positivas y observables. Diga qué quiere que hagan, no solo qué no quiere.', como:['Formule instrucciones en términos de acción ("saca tu lápiz").','Evite las instrucciones negativas ("no hagas ruido").','Verifique que la instrucción sea observable y medible.'], cuando:'En cualquier momento que necesite dirigir la conducta de los alumnos.' },
+  { n:58, name:'Enmarque positivo',                  cat:'relacion',      desc:'Guíe a los alumnos para que hagan lo correcto enfocándose en lo positivo. El lenguaje positivo crea un ambiente de más alta expectativa y motivación.', como:['Reencuadre las instrucciones negativamente en positivas.','Describa el comportamiento ideal en vez del no deseado.','Use "cuando" en vez de "si": "cuando terminen, abran la página".'], cuando:'En todas las instrucciones y correcciones del aula.' },
+  { n:59, name:'Elogio preciso',                     cat:'relacion',      desc:'Asegúrese de que su refuerzo positivo sea específico y merecido. El elogio vago o exagerado pierde efectividad; el elogio preciso fortalece la conducta deseada.', como:['Nombre exactamente qué comportamiento o logro está elogiando.','Sea genuino, no exagerado.','Relacione el elogio con el esfuerzo, no solo con el resultado.'], cuando:'Siempre que quiera reforzar una conducta o logro específico.' },
+  { n:60, name:'Cálido/estricto',                    cat:'relacion',      desc:'Sea cálido y estricto al mismo tiempo para crear un ambiente de altas expectativas con apoyo emocional. No son opuestos; son complementarios.', como:['Mantenga altas expectativas con un tono de apoyo y cuidado.','Use el nombre del alumno al corregir.','Deje claro que la exigencia viene del deseo de que el alumno tenga éxito.'], cuando:'En todo momento, especialmente al corregir conducta o desempeño.' },
+  { n:61, name:'Constancia emocional',               cat:'relacion',      desc:'Controle sus emociones para mantener un ambiente predecible y seguro. Los alumnos aprenden mejor cuando el ambiente emocional del aula es estable.', como:['Sea consciente de sus respuestas emocionales en el aula.','Practique respuestas neutrales ante conductas desafiantes.','Modele la regulación emocional para sus alumnos.'], cuando:'Ante situaciones estresantes o conductas desafiantes.' },
+  { n:62, name:'Factor alegría',                     cat:'relacion',      desc:'Celebre el trabajo de aprender durante la clase. La alegría es una estrategia pedagógica: cuando el aprendizaje es placentero, los alumnos se comprometen más.', como:['Incorpore juegos, competencias y celebraciones con propósito pedagógico.','Celebre los logros colectivos e individuales.','Permítase y permita a los alumnos disfrutar el aprendizaje.'], cuando:'De forma regular, especialmente en contenido desafiante.' },
+];
+
+// ═══════════════
+// STATE
+// ═══════════════
+let view = 'grid';
+let activeCat = 'all';
+let searchQ = '';
+let selectedN = null;
+
+// ═══════════════
+// RENDER
+// ═══════════════
+function getFiltered() {
+  return TECNICAS.filter(t => {
+    const matchCat = activeCat === 'all' || t.cat === activeCat ||
+      // group filter
+      (activeCat === 'verificacion' && ['verificacion','rendicion'].includes(t.cat)) ||
+      (activeCat === 'expectativas' && ['expectativas'].includes(t.cat)) ||
+      (activeCat === 'planificacion' && ['planificacion'].includes(t.cat)) ||
+      (activeCat === 'estructura'   && ['estructura'].includes(t.cat)) ||
+      (activeCat === 'participacion'&& ['participacion','escritura','debate'].includes(t.cat)) ||
+      (activeCat === 'cultura'      && ['cultura','control','disciplina','relacion'].includes(t.cat));
+    const q = searchQ.toLowerCase();
+    const matchQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || String(t.n).includes(q);
+    return matchCat && matchQ;
+  });
+}
+
+function render() {
+  const filtered = getFiltered();
+  document.getElementById('no-results').style.display = filtered.length ? 'none' : 'block';
+
+  if (view === 'grid') {
+    const gv = document.getElementById('grid-view');
+    gv.innerHTML = filtered.map(t => `
+      <div class="card cat-${t.cat} ${selectedN===t.n?'selected':''}" onclick="openPanel(${t.n})">
+        <div class="card-top">
+          <div class="card-num">${t.n}</div>
+          <div style="flex:1">
+            <div class="card-title">${t.name}</div>
+          </div>
+        </div>
+        <div class="card-cat">${CATS[t.cat].label}</div>
+        <div class="card-desc">${t.desc.substring(0,120)}…</div>
+        <div class="card-tag">📖 Ver técnica completa</div>
+      </div>`).join('');
+  } else {
+    const lv = document.getElementById('list-view');
+    lv.innerHTML = filtered.map(t => `
+      <div class="list-item cat-${t.cat} ${selectedN===t.n?'selected':''}" onclick="openPanel(${t.n})">
+        <div class="li-num">${t.n}</div>
+        <div style="flex:1">
+          <div class="li-title">${t.name}</div>
+          <div class="li-desc">${t.desc.substring(0,100)}…</div>
+        </div>
+        <div class="li-cat">${CATS[t.cat].label}</div>
+      </div>`).join('');
+  }
+}
+
+function setView(v) {
+  view = v;
+  document.getElementById('grid-view').style.display = v==='grid'?'grid':'none';
+  document.getElementById('list-view').style.display  = v==='list'?'block':'none';
+  document.getElementById('vbtn-grid').classList.toggle('on', v==='grid');
+  document.getElementById('vbtn-list').classList.toggle('on', v==='list');
+  render();
+}
+
+function filterCat(btn) {
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll('.pill').forEach(p => {
+    p.classList.remove('on');
+    p.style.background = 'transparent';
+  });
+  btn.classList.add('on');
+  btn.style.background = 'rgba(255,255,255,.15)';
+  render();
+}
+
+function filterCards() {
+  searchQ = document.getElementById('search').value;
+  render();
+}
+
+// ═══════════════
+// DETAIL PANEL
+// ═══════════════
+function openPanel(n) {
+  selectedN = n;
+  const t = TECNICAS.find(x => x.n === n);
+  const cat = CATS[t.cat];
+
+  // Header
+  const hdr = document.getElementById('dp-header');
+  hdr.style.background = cat.color;
+  document.getElementById('dp-num').textContent = n;
+  document.getElementById('dp-cat-badge').textContent = cat.label;
+  document.getElementById('dp-title').textContent = t.name;
+  document.getElementById('dp-subtitle').textContent = `Técnica ${n} de 62 — ${cat.label}`;
+
+  // Body
+  const stepsHtml = t.como.map((s,i) => `<li data-n="${i+1}">${s}</li>`).join('');
+  const related = getRelated(t);
+
+  // Related tags (interactive, hidden on print)
+  const relatedTagsHtml = related.map(r =>
+    `<span class="dp-rel-tag" onclick="openPanel(${r.n})">T${r.n}: ${r.name}</span>`
+  ).join('');
+
+  // Related full cards (hidden on screen, visible on print/PDF)
+  const relatedFullHtml = related.map(r => `
+    <div style="border:1px solid #e2e6ec;border-radius:8px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid">
+      <div style="font-weight:800;font-size:12pt;margin-bottom:5px">T${r.n}: ${r.name}</div>
+      <div style="font-size:10pt;color:#5a6270;margin-bottom:6px">${CATS[r.cat].label}</div>
+      <div style="font-size:10pt;line-height:1.6;margin-bottom:6px"><strong>¿Qué es?</strong> ${r.desc}</div>
+      <div style="font-size:10pt;line-height:1.6;margin-bottom:4px"><strong>¿Cómo?</strong></div>
+      <ol style="font-size:10pt;line-height:1.7;padding-left:18px">
+        ${r.como.map(c => `<li>${c}</li>`).join('')}
+      </ol>
+      <div style="font-size:10pt;color:#5a6270;margin-top:6px"><strong>¿Cuándo?</strong> ${r.cuando}</div>
+    </div>`
+  ).join('');
+
+  document.getElementById('dp-body').innerHTML = `
+    <div class="dp-section">
+      <div class="dp-section-title">¿Qué es?</div>
+      <div class="dp-box" style="background:${cat.color}15;border-color:${cat.color}40">
+        <div class="dp-section-body">${t.desc}</div>
+      </div>
+    </div>
+    <div class="dp-section">
+      <div class="dp-section-title">¿Cómo implementarla?</div>
+      <ul class="dp-steps">${stepsHtml}</ul>
+    </div>
+    <div class="dp-section">
+      <div class="dp-section-title">¿Cuándo usarla?</div>
+      <div class="dp-section-body" style="color:var(--gr)">${t.cuando}</div>
+    </div>
+    <div class="dp-section">
+      <div class="dp-section-title">Técnicas relacionadas</div>
+      <div class="dp-related">${relatedTagsHtml}</div>
+      <div class="pdf-related-full" style="margin-top:12px">${relatedFullHtml}</div>
+    </div>`;
+
+  document.getElementById('detail-panel').classList.add('on');
+  // On mobile don't push main
+  if (window.innerWidth > 700) {
+    document.getElementById('main').style.marginRight = '380px';
+  }
+  render();
+}
+
+function getRelated(t) {
+  return TECNICAS.filter(x => x.n !== t.n && x.cat === t.cat).slice(0,4);
+}
+
+function closePanel() {
+  selectedN = null;
+  document.getElementById('detail-panel').classList.remove('on');
+  document.getElementById('main').style.marginRight = '0';
+  render();
+}
+
+function navPanel(dir) {
+  const idx = TECNICAS.findIndex(t => t.n === selectedN);
+  const next = TECNICAS[idx + dir];
+  if (next) openPanel(next.n);
+}
+
+function downloadPDF() {
+  // Trigger browser print dialog — user saves as PDF
+  window.print();
+}
+
+// ═══════════════
+// INIT
+// ═══════════════
+render();
+</script>
+</body>
+</html>
